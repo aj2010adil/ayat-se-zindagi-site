@@ -54,17 +54,18 @@ Ek chhota amal + dua</textarea></label>
   </div>
   <div style="flex:1;min-width:260px">
    <b>Status / QC gates</b>
-   <label class="check"><input type="checkbox" class="dchk" id="chkScript"> Verified script (Arabic/Hindi meaning verified source se)</label>
-   <label class="check"><input type="checkbox" class="dchk" id="chkVoice"> Original series voice ready</label>
-   <label class="check"><input type="checkbox" class="dchk" id="chkTemplate"> Blockout template ready</label>
-   <label class="check"><input type="checkbox" class="dchk" id="chkStills"> Stills gate: cloth quality, no face, feet/hands sahi</label>
-   <label class="check"><input type="checkbox" class="dchk" id="chkMotion"> Motion gate: tez asli movement, still/slow nahi</label>
-   <label class="check"><input type="checkbox" class="dchk" id="chkOwner"> Owner approval</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkScript" checked> Verified script ✔ done — Al-Baqarah 11-13, verified source se</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkVoice" checked> Original series voice ✔ done — 48.7s, 2026-12-23 recorded</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkTemplate" checked> Blockout template ✔ done — yehi page</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkStills"> Stills gate — pending: cloth quality, no face, feet/hands sahi</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkMotion"> Motion gate — pending: tez asli movement, still/slow nahi</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkOwner"> Owner approval — pending</label>
    <b>Publish checklist (anonymous identity only)</b>
    <label class="check"><input type="checkbox" class="dchk" id="chkDrive"> Google Drive episode folder me final</label>
    <label class="check"><input type="checkbox" class="dchk" id="chkYT"> YouTube @AyatSeZindagiHindi (19:00 IST slot)</label>
    <label class="check"><input type="checkbox" class="dchk" id="chkFB"> Facebook Page Ayat Se Zindagi</label>
    <label class="check"><input type="checkbox" class="dchk" id="chkIG"> Instagram @ayatsezindagi.hindi</label>
+   <small>Render/publish pending — serial order Ep6 → Ep7 → Ep8. Abhi published nahi hai.</small>
   </div>
  </div>
  <button id="dailyPack" class="gold">⬇ One-click Daily Pack export (JSON)</button>
@@ -541,7 +542,13 @@ function saveDaily() {
   $('badge').textContent = `Episode ${$('dEp').value || ''}`;
 }
 function loadDaily() {
-  try { const d = JSON.parse(localStorage.getItem('daily-ayat') || '{}');
+  try { let d = JSON.parse(localStorage.getItem('daily-ayat') || '{}');
+    if (localStorage.getItem('daily-ayat-seed') !== 'ep8-v2') {
+      d = { ...d, chkScript: true, chkVoice: true, chkTemplate: true,
+        chkStills: false, chkMotion: false, chkOwner: false,
+        chkDrive: false, chkYT: false, chkFB: false, chkIG: false };
+      localStorage.setItem('daily-ayat-seed', 'ep8-v2');
+    }
     dailyFields.forEach(id => { if (d[id] !== undefined) $(id).value = d[id]; });
     document.querySelectorAll('.dchk').forEach(c => { if (d[c.id] !== undefined) c.checked = d[c.id]; });
   } catch (e) {}
