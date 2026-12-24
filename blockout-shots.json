@@ -1,0 +1,400 @@
+{
+  "character": {
+    "clothes": "sand-coloured robe, olive shawl",
+    "eyeGlow": "soft golden eye-slit glow",
+    "faceCloth": "deep maroon wrap, no visible face",
+    "faceless": true,
+    "heightM": 1.8
+  },
+  "kagglePipeline": {
+    "firestore": "Store only this lightweight JSON metadata if needed; no media in Firestore",
+    "use": "Export PNG guide frame + this JSON per shot; pass as image/control guide to Kaggle T4 video generation"
+  },
+  "note": "Shots use known project context (2026-12-24); update this JSON when the detailed spec is added.",
+  "output": {
+    "aspect": "16:9",
+    "fps": 24,
+    "guideHeight": 720,
+    "guideWidth": 1280
+  },
+  "project": "Ayat Se Zindagi — Sahaba Fastest Runner (landscape pilot)",
+  "shots": [
+    {
+      "action": "Character stands on hillock, shawl lifts in wind, turns toward distant dust",
+      "assets": [
+        "hillock",
+        "character",
+        "distant riders (silhouette blocks)",
+        "dawn sky"
+      ],
+      "camera": {
+        "angle": "low hero, slight dolly-in",
+        "fov": 42,
+        "lookAt": [
+          0,
+          1.6,
+          0
+        ],
+        "position": [
+          7.5,
+          2.2,
+          9
+        ]
+      },
+      "durationSec": 4,
+      "id": "s01-alarm-hillock",
+      "lighting": {
+        "fill": "cool teal sky bounce",
+        "key": "warm dawn sun, low from left",
+        "rim": "golden edge on cloth"
+      },
+      "title": "Alarm on the hillock",
+      "cameraMovement": {
+        "preset": "dolly-in",
+        "description": "slow push from wide to medium, hero low angle"
+      },
+      "cinematicPrompt": "Same faceless Sahaba runner in every shot: deep maroon cloth fully wrapping head and face, no visible face or skin, soft golden glow in narrow eye slit, sand-coloured robe, olive shawl over shoulders, athletic build, ancient Arabian desert, warm dawn grade, teal sky against amber sand, cinematic 2D graphic-novel ink outlines, consistent character design, no text, no watermark, stands on desert hillock at dawn, shawl lifting in wind, distant dust of riders on horizon, tense stillness before sprint, camera: slow push from wide to medium, hero low angle, lighting: warm dawn sun, low from left, golden edge on cloth",
+      "cameraKeyframes": [
+        {
+          "t": 0,
+          "position": [
+            7.5,
+            2.2,
+            9
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            0
+          ],
+          "fov": 42
+        },
+        {
+          "t": 4,
+          "position": [
+            5.4,
+            1.58,
+            6.48
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            0
+          ],
+          "fov": 42
+        }
+      ],
+      "guideExports": [
+        "guide PNG 1280x720",
+        "depth PNG (MeshDepthMaterial)",
+        "edge PNG (Sobel on guide frame)",
+        "shot JSON with prompt+camera keyframes+lighting"
+      ]
+    },
+    {
+      "action": "Character sprints left-to-right, overtakes horse, dust kicks up every stride",
+      "assets": [
+        "character (running)",
+        "horse block",
+        "dust trail",
+        "flat desert track"
+      ],
+      "camera": {
+        "angle": "side tracking, fast pan",
+        "fov": 50,
+        "lookAt": [
+          0,
+          1.2,
+          0
+        ],
+        "position": [
+          0,
+          1.4,
+          11
+        ]
+      },
+      "durationSec": 5,
+      "id": "s02-sprint-horse",
+      "lighting": {
+        "fill": "sand bounce",
+        "key": "bright morning sun",
+        "rim": "dust backlight"
+      },
+      "title": "Sprint past the horse",
+      "cameraMovement": {
+        "preset": "tracking pan",
+        "description": "fast side tracking left-to-right, motion blur on dust"
+      },
+      "cinematicPrompt": "Same faceless Sahaba runner in every shot: deep maroon cloth fully wrapping head and face, no visible face or skin, soft golden glow in narrow eye slit, sand-coloured robe, olive shawl over shoulders, athletic build, ancient Arabian desert, warm dawn grade, teal sky against amber sand, cinematic 2D graphic-novel ink outlines, consistent character design, no text, no watermark, sprinting at full speed across flat desert, overtaking a galloping horse, dust exploding from every stride, cloth streaming behind, camera: fast side tracking left-to-right, motion blur on dust, lighting: bright morning sun, dust backlight",
+      "cameraKeyframes": [
+        {
+          "t": 0,
+          "position": [
+            0,
+            1.4,
+            11
+          ],
+          "lookAt": [
+            0,
+            1.2,
+            0
+          ],
+          "fov": 50
+        },
+        {
+          "t": 5,
+          "position": [
+            0,
+            1.4,
+            11
+          ],
+          "lookAt": [
+            0,
+            1.2,
+            0
+          ],
+          "fov": 50
+        }
+      ],
+      "guideExports": [
+        "guide PNG 1280x720",
+        "depth PNG (MeshDepthMaterial)",
+        "edge PNG (Sobel on guide frame)",
+        "shot JSON with prompt+camera keyframes+lighting"
+      ]
+    },
+    {
+      "action": "Cloth folds and eye-slit glow in sharp detail; no face visible in any frame",
+      "assets": [
+        "character head/shoulders",
+        "maroon cloth wrap",
+        "olive shawl edge"
+      ],
+      "camera": {
+        "angle": "front close-up, slow push-in",
+        "fov": 35,
+        "lookAt": [
+          0,
+          1.62,
+          0
+        ],
+        "position": [
+          1.6,
+          1.75,
+          3.2
+        ]
+      },
+      "durationSec": 3,
+      "id": "s03-front-closeup",
+      "lighting": {
+        "fill": "gentle teal fill",
+        "key": "soft warm key on cloth folds",
+        "rim": "golden eye-slit glow"
+      },
+      "title": "Cloth close-up (quality gate)",
+      "cameraMovement": {
+        "preset": "zoom-in",
+        "description": "slow zoom to cloth close-up, shallow depth"
+      },
+      "cinematicPrompt": "Same faceless Sahaba runner in every shot: deep maroon cloth fully wrapping head and face, no visible face or skin, soft golden glow in narrow eye slit, sand-coloured robe, olive shawl over shoulders, athletic build, ancient Arabian desert, warm dawn grade, teal sky against amber sand, cinematic 2D graphic-novel ink outlines, consistent character design, no text, no watermark, extreme close-up of maroon cloth wrap, fabric folds and weave in sharp detail, golden eye-slit glow, breathing hard after sprint, camera: slow zoom to cloth close-up, shallow depth, lighting: soft warm key on cloth folds, golden eye-slit glow",
+      "cameraKeyframes": [
+        {
+          "t": 0,
+          "position": [
+            1.6,
+            1.75,
+            3.2
+          ],
+          "lookAt": [
+            0,
+            1.62,
+            0
+          ],
+          "fov": 35
+        },
+        {
+          "t": 3,
+          "position": [
+            1.15,
+            1.26,
+            2.3
+          ],
+          "lookAt": [
+            0,
+            1.62,
+            0
+          ],
+          "fov": 35
+        }
+      ],
+      "guideExports": [
+        "guide PNG 1280x720",
+        "depth PNG (MeshDepthMaterial)",
+        "edge PNG (Sobel on guide frame)",
+        "shot JSON with prompt+camera keyframes+lighting"
+      ]
+    },
+    {
+      "action": "Character weaves through rocky pass at speed, camera cranes down to path level",
+      "assets": [
+        "character (running)",
+        "rock pass walls",
+        "scattered boulders",
+        "narrow path"
+      ],
+      "camera": {
+        "angle": "high wide, crane down",
+        "fov": 46,
+        "lookAt": [
+          0,
+          1.4,
+          0
+        ],
+        "position": [
+          -8,
+          3.2,
+          8
+        ]
+      },
+      "durationSec": 5,
+      "id": "s04-archery-pass",
+      "lighting": {
+        "fill": "rock bounce",
+        "key": "hard midday sun",
+        "rim": "heat haze"
+      },
+      "title": "Rocky pass",
+      "cameraMovement": {
+        "preset": "crane-down + orbit",
+        "description": "high wide crane down while orbiting 30 degrees"
+      },
+      "cinematicPrompt": "Same faceless Sahaba runner in every shot: deep maroon cloth fully wrapping head and face, no visible face or skin, soft golden glow in narrow eye slit, sand-coloured robe, olive shawl over shoulders, athletic build, ancient Arabian desert, warm dawn grade, teal sky against amber sand, cinematic 2D graphic-novel ink outlines, consistent character design, no text, no watermark, weaving at speed through narrow rocky pass, boulders whipping past camera, agile footwork on uneven stone, camera: high wide crane down while orbiting 30 degrees, lighting: hard midday sun, heat haze",
+      "cameraKeyframes": [
+        {
+          "t": 0,
+          "position": [
+            -8,
+            3.2,
+            8
+          ],
+          "lookAt": [
+            0,
+            1.4,
+            0
+          ],
+          "fov": 46
+        },
+        {
+          "t": 5,
+          "position": [
+            -8,
+            1.44,
+            8
+          ],
+          "lookAt": [
+            0,
+            1.4,
+            0
+          ],
+          "fov": 46
+        }
+      ],
+      "guideExports": [
+        "guide PNG 1280x720",
+        "depth PNG (MeshDepthMaterial)",
+        "edge PNG (Sobel on guide frame)",
+        "shot JSON with prompt+camera keyframes+lighting"
+      ]
+    },
+    {
+      "action": "Character slows beside spring, shawl settles, dawn light flares behind",
+      "assets": [
+        "character",
+        "spring pool",
+        "palm silhouettes",
+        "dawn sky"
+      ],
+      "camera": {
+        "angle": "low hero, slow arc",
+        "fov": 44,
+        "lookAt": [
+          0,
+          1.3,
+          0
+        ],
+        "position": [
+          6,
+          1.8,
+          8.5
+        ]
+      },
+      "durationSec": 4,
+      "id": "s05-spring-dawn",
+      "lighting": {
+        "fill": "spring water bounce",
+        "key": "golden dawn backlight",
+        "rim": "strong golden rim"
+      },
+      "title": "Spring at dawn (victory)",
+      "cameraMovement": {
+        "preset": "orbit arc",
+        "description": "slow 45-degree arc around hero, dawn flare"
+      },
+      "cinematicPrompt": "Same faceless Sahaba runner in every shot: deep maroon cloth fully wrapping head and face, no visible face or skin, soft golden glow in narrow eye slit, sand-coloured robe, olive shawl over shoulders, athletic build, ancient Arabian desert, warm dawn grade, teal sky against amber sand, cinematic 2D graphic-novel ink outlines, consistent character design, no text, no watermark, slowing beside desert spring at golden dawn, palm silhouettes, calm victory, light flaring behind shoulders, camera: slow 45-degree arc around hero, dawn flare, lighting: golden dawn backlight, strong golden rim",
+      "cameraKeyframes": [
+        {
+          "t": 0,
+          "position": [
+            6,
+            1.8,
+            8.5
+          ],
+          "lookAt": [
+            0,
+            1.3,
+            0
+          ],
+          "fov": 44
+        },
+        {
+          "t": 4,
+          "position": [
+            6,
+            1.8,
+            8.5
+          ],
+          "lookAt": [
+            0,
+            1.3,
+            0
+          ],
+          "fov": 44
+        }
+      ],
+      "guideExports": [
+        "guide PNG 1280x720",
+        "depth PNG (MeshDepthMaterial)",
+        "edge PNG (Sobel on guide frame)",
+        "shot JSON with prompt+camera keyframes+lighting"
+      ]
+    }
+  ],
+  "referenceWorkflow": {
+    "video": "https://youtu.be/zadEDZIMVSM",
+    "title": "Give Me 50 Minutes, You will learn 95% of AI Filmmaking",
+    "method": "story -> cinematic prompts with character consistency -> shot-by-shot video generation with camera controls (Higgsfield/Cinema Studio style) -> edit. Adapted here: blockout guide PNG + prompt/camera JSON -> Kaggle T4 pipeline."
+  },
+  "characterConsistencyPrompt": "Same faceless Sahaba runner in every shot: deep maroon cloth fully wrapping head and face, no visible face or skin, soft golden glow in narrow eye slit, sand-coloured robe, olive shawl over shoulders, athletic build, ancient Arabian desert, warm dawn grade, teal sky against amber sand, cinematic 2D graphic-novel ink outlines, consistent character design, no text, no watermark",
+  "references": [
+    {
+      "url": "https://youtu.be/zadEDZIMVSM",
+      "title": "Give Me 50 Minutes, You will learn 95% of AI Filmmaking",
+      "use": "story -> character-consistency cinematic prompts -> shot-by-shot generation with camera controls -> edit"
+    },
+    {
+      "url": "https://youtu.be/wGrJi6K6oac",
+      "title": "Forget Blender. This Is The NEW Way to Direct AI Videos in 2027",
+      "use": "code-based pre-visualization (LLM-written blockout, no Blender); blockout frames = directing/control guides for AI video generation"
+    }
+  ]
+}

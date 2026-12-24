@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayat Se Zindagi — 3D Blockout (Sahaba Landscape Pilot)</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:16px;background:#111;color:#eee}
+ a{color:#7ab8ff}button{padding:7px 12px;border-radius:8px;border:0;background:#2d6a4f;color:#fff;cursor:pointer;margin:2px}
+ button.active{background:#c9a227;color:#111}button.secondary{background:#444}
+ #stage{position:relative;width:min(1280px,100%);aspect-ratio:16/9;background:#000}
+ canvas{width:100%;height:100%;display:block}
+ #guides{position:absolute;inset:0;pointer-events:none}
+ .row{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}.card{border:1px solid #444;border-radius:10px;padding:12px;min-width:260px;flex:1}
+ pre{white-space:pre-wrap;font-size:13px}label{margin-right:12px}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<h1>3D Blockout — Sahaba Fastest Runner (Landscape)</h1>
+<p><a href="/board.html">← Upload Board</a> · Faceless character: maroon cloth wrap, golden eye-glow, sand robe, olive shawl. Drag to orbit, scroll to zoom.</p>
+<div id="shots"></div>
+<div id="stage"><canvas id="gl"></canvas><canvas id="guides" width="1280" height="720"></canvas></div>
+<p>
+ <button id="play">▶ Play shot</button>
+ <button id="png" class="secondary">Export guide PNG</button>
+ <button id="json" class="secondary">Export shot JSON (Kaggle)</button>
+ <button id="depth" class="secondary">Export depth PNG</button>
+ <button id="edge" class="secondary">Export edge PNG</button>
+ <button id="saveTpl" class="secondary">Save template JSON</button>
+ <label class="secondary">Load template <input type="file" id="loadTpl" accept="application/json"></label>
+ <label><input type="checkbox" id="guideToggle" checked> Guides (thirds + safe area)</label>
+</p>
+<div class="card" style="margin:14px 0"><h2>AI Assistant — template banao / fix karo</h2>
+ <label>Provider <select id="aiProvider"><option value="gemini">Gemini</option><option value="Muse">Muse</option></select></label>
+ <input id="aiPrompt" style="width:min(640px,90%);padding:8px" placeholder="e.g. make template for night desert chase, 5 shots / fix this shot camera">
+ <button id="aiGo">Ask AI</button><p id="aiStatus" role="status"></p>
+ <small>AI helper dashboard server par chalta hai (Claude/Gemini choice wahi milegi); is free page par 3D scene, shots aur export standalone kaam karte hain.</small></div>
+<div class="row">
+ <div class="card"><h2 id="shotTitle"></h2><pre id="shotInfo"></pre></div>
+ <div class="card"><h2>Quality gates</h2><pre>1. Stills first: cloth close-up quality, no face, correct feet/hands.
+2. Motion test: fast real movement, no still/slow pan.
+3. Export PNG + JSON per shot as control guide for Kaggle T4 pipeline.
+Firestore: lightweight JSON metadata only, no media.</pre></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const cfg = await fetch('blockout-shots.json').then(r => r.json());
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, preserveDrawingBuffer: true, antialias: true });
+renderer.setSize(1280, 720, false);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87b5c9);
+scene.fog = new THREE.Fog(0xd9c9a3, 30, 90);
+const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 200);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+
+const sun = new THREE.DirectionalLight(0xffd9a0, 2.6); sun.position.set(-12, 9, 6); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xbfe3ee, 0xc9a86a, 0.9));
+const rim = new THREE.DirectionalLight(0xffc766, 1.2); rim.position.set(6, 4, -8); scene.add(rim);
+
+const mat = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+const ground = new THREE.Mesh(new THREE.CircleGeometry(45, 48), mat(0xd9b878));
+ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+function box(w, h, d, c, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c));
+  m.position.set(x, y, z); scene.add(m); return m;
+}
+function cone(r, h, c, x, y, z) {
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 20), mat(c));
+  m.position.set(x, y, z); scene.add(m); return m;
+}
+// Landscape set pieces (toggled per shot)
+const hill = cone(7, 3.2, 0xc7a15e, 0, 1.6, -2);
+const rocks = new THREE.Group();
+for (let i = 0; i < 14; i++) {
+  const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.7 + Math.random() * 1.1), mat(0x8a7a63));
+  r.position.set(-7 + i * 1.05, 0.7, i % 2 ? -3.4 : 3.6); r.rotation.set(i, i * 2, 0); rocks.add(r);
+}
+scene.add(rocks);
+const spring = new THREE.Mesh(new THREE.CircleGeometry(2.6, 36),
+  new THREE.MeshStandardMaterial({ color: 0x3f8ea6, roughness: 0.25, metalness: 0.1 }));
+spring.rotation.x = -Math.PI / 2; spring.position.set(2.8, 0.02, 1.8); scene.add(spring);
+const palms = new THREE.Group();
+for (const x of [-5.5, 5.8]) {
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 3.6), mat(0x7a5c38));
+  trunk.position.set(x, 1.8, -3); palms.add(trunk);
+  const top = new THREE.Mesh(new THREE.ConeGeometry(1.5, 0.8, 8), mat(0x4a6b3a));
+  top.position.set(x, 3.9, -3); palms.add(top);
+}
+scene.add(palms);
+
+// Horse block
+const horse = new THREE.Group();
+const hb = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.95, 0.7), mat(0x5d4630)); hb.position.y = 1.35; horse.add(hb);
+const hn = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.5, 0.45), mat(0x5d4630)); hn.position.set(1.35, 1.85, 0); hn.rotation.z = -0.5; horse.add(hn);
+for (const [x, z] of [[-0.85, 0.25], [-0.85, -0.25], [0.85, 0.25], [0.85, -0.25]]) {
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 1.1), mat(0x4c3826));
+  leg.position.set(x, 0.55, z); horse.add(leg);
+}
+horse.position.set(2.6, 0, -0.8); scene.add(horse);
+
+// Faceless character: sand robe, olive shawl, maroon cloth wrap, golden eye-slit
+const hero = new THREE.Group();
+const robe = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.95, 6, 14), mat(0xd6c39a)); robe.position.y = 0.95; hero.add(robe);
+const shawl = new THREE.Mesh(new THREE.ConeGeometry(0.52, 1.05, 14, 1, true), mat(0x6b7245)); shawl.position.y = 1.18; hero.add(shawl);
+const wrap = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), mat(0x5e1f24, 0.75)); wrap.position.y = 1.78; hero.add(wrap);
+const tail = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.62, 0.06), mat(0x5e1f24, 0.8)); tail.position.set(0, 1.42, -0.3); tail.rotation.x = 0.25; hero.add(tail);
+const eye = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.045, 0.02),
+  new THREE.MeshBasicMaterial({ color: 0xffd27a })); eye.position.set(0, 1.83, 0.265); hero.add(eye);
+const legs = [];
+for (const s of [-1, 1]) {
+  const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.55, 4, 10), mat(0xcbb489));
+  leg.position.set(0.16 * s, 0.42, 0); hero.add(leg); legs.push(leg);
+}
+scene.add(hero);
+
+const visibility = {
+  's01-alarm-hillock': { hill: 1, rocks: 0, spring: 0, palms: 0, horse: 0, heroY: 3.05 },
+  's02-sprint-horse': { hill: 0, rocks: 0, spring: 0, palms: 0, horse: 1, heroY: 0 },
+  's03-front-closeup': { hill: 0, rocks: 0, spring: 0, palms: 0, horse: 0, heroY: 0 },
+  's04-archery-pass': { hill: 0, rocks: 1, spring: 0, palms: 0, horse: 0, heroY: 0 },
+  's05-spring-dawn': { hill: 0, rocks: 0, spring: 1, palms: 1, horse: 0, heroY: 0 }
+};
+let current = cfg.shots[0], playing = false, t0 = 0;
+const shotsEl = document.getElementById('shots');
+function buildShotButtons() {
+  shotsEl.innerHTML = '';
+  cfg.shots.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.textContent = `${i + 1}. ${s.title}`;
+    b.onclick = () => selectShot(s);
+    b.dataset.id = s.id; shotsEl.appendChild(b);
+  });
+}
+buildShotButtons();
+function applyTemplate(t) {
+  if (!t || !Array.isArray(t.shots) || !t.shots.length) throw new Error('template has no shots');
+  Object.assign(cfg, t);
+  buildShotButtons(); selectShot(cfg.shots[0]);
+  localStorage.setItem('blockout-template', JSON.stringify(cfg));
+}
+function selectShot(s) {
+  current = s; playing = false;
+  document.querySelectorAll('#shots button').forEach(b => b.classList.toggle('active', b.dataset.id === s.id));
+  const v = visibility[s.id] || {};
+  hill.visible = !!v.hill; rocks.visible = !!v.rocks; spring.visible = !!v.spring;
+  palms.visible = !!v.palms; horse.visible = !!v.horse;
+  hero.position.set(0, v.heroY || 0, 0); hero.rotation.y = 0.35;
+  camera.position.set(...s.camera.position); camera.fov = s.camera.fov; camera.updateProjectionMatrix();
+  controls.target.set(...s.camera.lookAt); controls.update();
+  document.getElementById('shotTitle').textContent = s.title;
+  document.getElementById('shotInfo').textContent =
+    `Duration: ${s.durationSec}s · 16:9 landscape\nCamera: ${s.camera.angle}\nPosition: ${s.camera.position.join(', ')} · FOV ${s.camera.fov}\n` +
+    `Lighting: key — ${s.lighting.key}; fill — ${s.lighting.fill}; rim — ${s.lighting.rim}\nCamera movement: ${s.cameraMovement.preset} — ${s.cameraMovement.description}\nAssets: ${s.assets.join(', ')}\nAction: ${s.action}\n\nCinematic prompt (character-consistency):\n${s.cinematicPrompt}`;
+  localStorage.setItem('blockout-last-shot', s.id);
+  drawGuides();
+}
+function drawGuides() {
+  const g = document.getElementById('guides'), ctx = g.getContext('2d');
+  ctx.clearRect(0, 0, 1280, 720);
+  if (!document.getElementById('guideToggle').checked) return;
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
+  for (const x of [1280 / 3, 2560 / 3]) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 720); ctx.stroke(); }
+  for (const y of [240, 480]) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1280, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,210,122,.9)'; ctx.strokeRect(64, 36, 1152, 648);
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(64, 36, 430, 34);
+  ctx.fillStyle = '#fff'; ctx.font = '22px system-ui';
+  ctx.fillText(`${current.id} · ${current.camera.angle}`, 76, 60);
+}
+document.getElementById('guideToggle').onchange = drawGuides;
+document.getElementById('play').onclick = () => { playing = !playing; t0 = performance.now(); };
+document.getElementById('png').onclick = () => {
+  renderer.render(scene, camera);
+  const out = document.createElement('canvas'); out.width = 1280; out.height = 720;
+  const ctx = out.getContext('2d');
+  ctx.drawImage(renderer.domElement, 0, 0, 1280, 720);
+  ctx.drawImage(document.getElementById('guides'), 0, 0);
+  const a = document.createElement('a');
+  a.download = `${current.id}-guide.png`; a.href = out.toDataURL('image/png'); a.click();
+};
+document.getElementById('json').onclick = () => {
+  const payload = { project: cfg.project, referenceWorkflow: cfg.referenceWorkflow, characterConsistencyPrompt: cfg.characterConsistencyPrompt, character: cfg.character, output: cfg.output, shot: current, kagglePipeline: cfg.kagglePipeline };
+  const a = document.createElement('a');
+  a.download = `${current.id}-shot.json`;
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+  a.click(); URL.revokeObjectURL(a.href);
+};
+
+function downloadCanvas(c, name) { const a = document.createElement('a'); a.download = name; a.href = c.toDataURL('image/png'); a.click(); }
+document.getElementById('depth').onclick = () => {
+  scene.overrideMaterial = new THREE.MeshDepthMaterial();
+  renderer.render(scene, camera); scene.overrideMaterial = null;
+  const out = document.createElement('canvas'); out.width = 1280; out.height = 720;
+  out.getContext('2d').drawImage(renderer.domElement, 0, 0, 1280, 720);
+  downloadCanvas(out, `${current.id}-depth.png`);
+};
+document.getElementById('edge').onclick = () => {
+  renderer.render(scene, camera);
+  const src = document.createElement('canvas'); src.width = 640; src.height = 360;
+  const sctx = src.getContext('2d'); sctx.drawImage(renderer.domElement, 0, 0, 640, 360);
+  const img = sctx.getImageData(0, 0, 640, 360), out = sctx.createImageData(640, 360);
+  const gray = (x, y) => { const i = (y * 640 + x) * 4; return (img.data[i] + img.data[i + 1] + img.data[i + 2]) / 3; };
+  for (let y = 1; y < 359; y++) for (let x = 1; x < 639; x++) {
+    const gx = gray(x + 1, y) - gray(x - 1, y), gy = gray(x, y + 1) - gray(x, y - 1);
+    const v = Math.min(255, Math.abs(gx) + Math.abs(gy)), i = (y * 640 + x) * 4;
+    out.data[i] = out.data[i + 1] = out.data[i + 2] = v; out.data[i + 3] = 255;
+  }
+  sctx.putImageData(out, 0, 0); downloadCanvas(src, `${current.id}-edge.png`);
+};
+document.getElementById('saveTpl').onclick = () => {
+  const a = document.createElement('a'); a.download = 'blockout-template.json';
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' })); a.click();
+};
+document.getElementById('loadTpl').onchange = async (e) => {
+  try { applyTemplate(JSON.parse(await e.target.files[0].text())); } catch (err) { alert('Template load failed: ' + err.message); }
+};
+document.getElementById('aiGo').onclick = async () => {
+  const status = document.getElementById('aiStatus');
+  status.textContent = 'AI template bana/fix kar raha hai…';
+  try {
+    const r = await fetch('/api/blockout-ai', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ provider: document.getElementById('aiProvider').value, prompt: document.getElementById('aiPrompt').value, current: cfg }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    applyTemplate(j.template);
+    status.textContent = `Done — ${j.provider} ne template apply kar diya (${j.template.shots.length} shots).`;
+  } catch (err) { status.textContent = 'AI helper is free page par available nahi hai — dashboard server se chalega. Scene/shots/export yahi kaam kar rahe hain.'; }
+};
+function animate(now) {
+  requestAnimationFrame(animate);
+  const v = visibility[current.id] || {};
+  if (playing) {
+    const t = ((now - t0) / 1000) % current.durationSec, p = t / current.durationSec;
+    const run = ['s02-sprint-horse', 's04-archery-pass'].includes(current.id);
+    hero.position.x = run ? -6 + p * 12 : 0;
+    hero.position.y = (v.heroY || 0) + (run ? Math.abs(Math.sin(t * 9)) * 0.14 : Math.sin(t * 1.6) * 0.02);
+    hero.rotation.y = run ? Math.PI / 2 : 0.35 + Math.sin(t * 0.8) * 0.12;
+    legs[0].rotation.x = run ? Math.sin(t * 9) * 0.9 : 0;
+    legs[1].rotation.x = run ? -Math.sin(t * 9) * 0.9 : 0;
+    shawl.rotation.z = Math.sin(t * (run ? 7 : 1.8)) * (run ? 0.16 : 0.05);
+    if (horse.visible) horse.position.x = 4.5 - p * 7;
+    const mv = current.cameraMovement.preset;
+    if (mv.includes('dolly') || mv.includes('zoom')) { camera.position.lerp(new THREE.Vector3(...current.camera.position).multiplyScalar(0.72), 0.02); }
+    if (mv.includes('orbit') || mv.includes('arc')) { const a = p * 0.8; const r = Math.hypot(current.camera.position[0], current.camera.position[2]); camera.position.x = Math.sin(a) * r; camera.position.z = Math.cos(a) * r; }
+    if (mv.includes('crane')) { camera.position.y = current.camera.position[1] * (1 - p * 0.55); }
+  }
+  controls.update(); renderer.render(scene, camera);
+}
+selectShot(cfg.shots.find(s => s.id === localStorage.getItem('blockout-last-shot')) || cfg.shots[0]);
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
