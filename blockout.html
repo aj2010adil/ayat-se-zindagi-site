@@ -3,52 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayat Se Zindagi — 3D Blockout (Sahaba Landscape Pilot)</title>
+<title>Ayat Se Zindagi — 3D Blockout + Daily Ayat Studio</title>
 <style>
  body{font-family:system-ui,sans-serif;margin:16px;background:#111;color:#eee}
  a{color:#7ab8ff}button{padding:7px 12px;border-radius:8px;border:0;background:#2d6a4f;color:#fff;cursor:pointer;margin:2px}
- button.active{background:#c9a227;color:#111}button.secondary{background:#444}
- #stage{position:relative;width:min(1280px,100%);aspect-ratio:16/9;background:#000}
- canvas{width:100%;height:100%;display:block}
- #guides{position:absolute;inset:0;pointer-events:none}
- .row{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}.card{border:1px solid #444;border-radius:10px;padding:12px;min-width:260px;flex:1}
- pre{white-space:pre-wrap;font-size:13px}label{margin-right:12px}
+ button.active{background:#c9a227;color:#111}button.secondary{background:#444}button.gold{background:#c9a227;color:#111}
+ input,textarea,select{background:#1c1c1c;color:#eee;border:1px solid #555;border-radius:8px;padding:8px}
+ textarea{width:96%;min-height:64px}
+ #stage{position:relative;width:min(1280px,100%);aspect-ratio:16/9;background:#000;overflow:hidden}
+ canvas.gl{width:100%;height:100%;display:block}
+ #guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ #dof{position:absolute;inset:0;pointer-events:none;display:none;backdrop-filter:blur(3px);
+  -webkit-mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,transparent 55%,black 100%);
+  mask-image:radial-gradient(ellipse 55% 55% at 50% 50%,transparent 55%,black 100%)}
+ #badge{position:absolute;top:10px;right:12px;background:#c9a227;color:#111;font-weight:700;
+  padding:5px 12px;border-radius:999px;pointer-events:none}
+ .row{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}.card{border:1px solid #444;border-radius:10px;padding:12px;min-width:280px;flex:1}
+ pre{white-space:pre-wrap;font-size:13px}label{margin-right:12px}small{color:#bbb}
+ #filmstrip{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+ .tile{min-width:150px;border:2px solid #444;border-radius:10px;padding:8px;cursor:pointer;background:#1a1a1a}
+ .tile.active{border-color:#c9a227}.tile .thumb{height:64px;border-radius:6px;margin-bottom:6px;
+  background:linear-gradient(180deg,#87b5c9 55%,#d9b878 56%)}
+ .tile small{display:block}
+ #timeline{width:min(1280px,100%)}
+ .comment{border-left:3px solid #c9a227;padding:6px 10px;margin:8px 0;background:#1a1a1a;border-radius:0 8px 8px 0}
+ .comment img{max-width:160px;border-radius:6px;display:block;margin-top:6px}
+ .assetPrev{display:inline-block;margin:6px;text-align:center}.assetPrev img{width:110px;height:70px;object-fit:cover;border-radius:8px;display:block}
+ .check{display:block;margin:5px 0}.status{color:#ffd27a;min-height:20px}
+ h2{margin-top:4px}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<h1>3D Blockout — Sahaba Fastest Runner (Landscape)</h1>
-<p><a href="/board.html">← Upload Board</a> · Faceless character: maroon cloth wrap, golden eye-glow, sand robe, olive shawl. Drag to orbit, scroll to zoom.</p>
+<h1>3D Blockout + Daily Ayat Studio — Ayat Se Zindagi</h1>
+<p>Faceless character: maroon cloth wrap, golden eye-glow, sand robe, olive shawl. Drag to orbit, scroll to zoom.
+Reference workflow: assets + kahani → blockout → frame comments → Done reviewing (naya version) → export → Kaggle.</p>
+
+<div class="card" style="margin:14px 0"><h2>📅 Daily Ayat Queue — aaj ka episode</h2>
+ <div class="row" style="margin:0">
+  <div style="flex:2;min-width:300px">
+   <label>Episode <input id="dEp" type="number" value="8" style="width:70px"></label>
+   <label>Ayat <input id="dAyat" value="Surah Al-Baqarah 11-13" style="width:220px"></label>
+   <label>Publish slot <input id="dSlot" value="19:00 IST" style="width:100px"></label><br><br>
+   <label>Story hook<br><input id="dHook" style="width:96%" value="बिगाड़ फैलाकर खुद को सुधारक?"></label><br><br>
+   <label>Script beats (har line ek beat)<br>
+   <textarea id="dBeats">Hook: jo bigaad ko sudhaar kahe
+Ayat ka matlab aasan shabdon me
+Aaj ki zindagi ki misaal
+Ek chhota amal + dua</textarea></label>
+  </div>
+  <div style="flex:1;min-width:260px">
+   <b>Status / QC gates</b>
+   <label class="check"><input type="checkbox" class="dchk" id="chkScript"> Verified script (Arabic/Hindi meaning verified source se)</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkVoice"> Original series voice ready</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkTemplate"> Blockout template ready</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkStills"> Stills gate: cloth quality, no face, feet/hands sahi</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkMotion"> Motion gate: tez asli movement, still/slow nahi</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkOwner"> Owner approval</label>
+   <b>Publish checklist (anonymous identity only)</b>
+   <label class="check"><input type="checkbox" class="dchk" id="chkDrive"> Google Drive episode folder me final</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkYT"> YouTube @AyatSeZindagiHindi (19:00 IST slot)</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkFB"> Facebook Page Ayat Se Zindagi</label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkIG"> Instagram @ayatsezindagi.hindi</label>
+  </div>
+ </div>
+ <button id="dailyPack" class="gold">⬇ One-click Daily Pack export (JSON)</button>
+ <small>Pack me: ayat ref, hook, beats, shots, prompts, captions placeholder, hashtags, thumbnail text, generation plan.</small>
+ <p class="status" id="dailyStatus"></p>
+</div>
+
 <div id="shots"></div>
-<div id="stage"><canvas id="gl"></canvas><canvas id="guides" width="1280" height="720"></canvas></div>
+<div id="stage"><canvas id="gl" class="gl"></canvas><canvas id="guides" width="1280" height="720"></canvas>
+ <div id="dof"></div><div id="badge">Episode 8</div></div>
+<div id="filmstrip"></div>
+<input type="range" id="timeline" min="0" max="21" step="0.1" value="0">
+<p><small id="timeLabel">0.0s / 0s</small></p>
 <p>
  <button id="play">▶ Play shot</button>
- <button id="png" class="secondary">Export guide PNG</button>
- <button id="json" class="secondary">Export shot JSON (Kaggle)</button>
- <button id="depth" class="secondary">Export depth PNG</button>
- <button id="edge" class="secondary">Export edge PNG</button>
- <button id="saveTpl" class="secondary">Save template JSON</button>
- <label class="secondary">Load template <input type="file" id="loadTpl" accept="application/json"></label>
- <label><input type="checkbox" id="guideToggle" checked> Guides (thirds + safe area)</label>
+ <button id="playSeq" class="gold">▶▶ Play poori sequence</button>
+ <button id="saveCam" class="secondary">📷 Ye camera angle shot me save karo</button>
+ <label><input type="checkbox" id="toyMode"> 🧸 Toy mode (saade rang, model ke liye)</label>
+ <label><input type="checkbox" id="guideToggle" checked> Guides</label>
+ <label><input type="checkbox" id="motionBlur"> Motion blur (approx)</label>
+ <label><input type="checkbox" id="dofToggle"> Depth of field (approx)</label>
 </p>
-<div class="card" style="margin:14px 0"><h2>AI Assistant — template banao / fix karo</h2>
- <label>Provider <select id="aiProvider"><option value="gemini">Gemini</option><option value="Muse">Muse</option></select></label>
- <input id="aiPrompt" style="width:min(640px,90%);padding:8px" placeholder="e.g. make template for night desert chase, 5 shots / fix this shot camera">
- <button id="aiGo">Ask AI</button><p id="aiStatus" role="status"></p>
- <small>AI helper dashboard server par chalta hai (Claude/Gemini choice wahi milegi); is free page par 3D scene, shots aur export standalone kaam karte hain.</small></div>
+<p>
+ <button id="png" class="secondary">Export guide PNG</button>
+ <button id="depth" class="secondary">Depth PNG</button>
+ <button id="edge" class="secondary">Edge PNG</button>
+ <button id="json" class="secondary">Shot JSON (Kaggle)</button>
+ <button id="videoShot" class="secondary">🎬 Blockout video — ye shot (WebM)</button>
+ <button id="videoSeq" class="secondary">🎬 Blockout video — poori sequence (WebM)</button>
+ <button id="saveTpl" class="secondary">Save template JSON</button>
+ <label>Load template <input type="file" id="loadTpl" accept="application/json"></label>
+</p>
+<p class="status" id="mainStatus"></p>
+
+<div class="row">
+ <div class="card"><h2>1️⃣ Assets + Kahani → Template</h2>
+  <label>Kahani shabdon me likho (har sentence = ek shot)<br>
+  <textarea id="storyText" placeholder="Subah pahadi par hero khada hai aur khatra dekhta hai. Woh ghode ke paas se tez bhaagta hai. Camera uske kapde ka close-up leta hai. Chattani raaste se woh aage nikalta hai. Jharne ke paas subah ki roshni me woh rukta hai."></textarea></label>
+  <label>Asset tasveerein (character / jagah / ghoda — sirf isi browser me, upload nahi hoti)<br>
+  <input type="file" id="assetFiles" accept="image/*" multiple></label>
+  <div id="assetPreviews"></div>
+  <label>Character-consistency prompt (har shot me same)<br>
+  <textarea id="charPrompt"></textarea></label>
+  <button id="genTemplate" class="gold">Template banao (local, free)</button>
+  <p class="status" id="genStatus"></p>
+  <hr>
+  <h3>AI Assistant — Muse ya Gemini</h3>
+  <label>Provider <select id="aiProvider"><option value="gemini">Gemini</option><option value="Muse">Muse</option></select></label>
+  <input id="aiPrompt" style="width:70%" placeholder="e.g. make template for night desert chase / fix this shot camera closer">
+  <button id="aiGo">Ask AI</button><p class="status" id="aiStatus"></p>
+  <small>AI helper ka server abhi free route par pending hai; tab tak upar wala local template-maker aur neeche wale comment auto-fix yahi browser me kaam karte hain. Server judte hi yahi panel Muse/Gemini se asal template banayega.</small>
+ </div>
+
+ <div class="card"><h2>2️⃣ Frame Comments → Done Reviewing</h2>
+  <p><small>Shot chuno, galti par comment likho — jaise “camera closer”, “camera neeche se”, “text hata do”, “seedha khada ho”, “tez bhaage”, “dheere karo”. Auto-fix turant lagta hai (local rule-based, honestly labelled).</small></p>
+  <label>Shot <select id="commentShot"></select></label><br><br>
+  <textarea id="commentText" placeholder="Is frame me kya theek karna hai?"></textarea>
+  <label> Tasveer jodo <input type="file" id="commentImg" accept="image/*"></label>
+  <div id="commentImgPrev"></div>
+  <button id="addComment" class="gold">Comment karo + auto-fix</button>
+  <div id="commentList"></div>
+  <hr>
+  <button id="doneReview" class="gold">✔ Done reviewing → naya version</button>
+  <label>Version <select id="versionSel"></select></label>
+  <p class="status" id="versionStatus"></p>
+ </div>
+</div>
+
 <div class="row">
  <div class="card"><h2 id="shotTitle"></h2><pre id="shotInfo"></pre></div>
+ <div class="card"><h2>3️⃣ Prompt-from-Blockout + Generation Plan</h2>
+  <button id="promptBtn" class="gold">Directed prompts banao</button>
+  <button id="promptCopy" class="secondary">Copy</button>
+  <button id="promptDl" class="secondary">Download .txt</button>
+  <textarea id="promptOut" style="min-height:180px" placeholder="Har shot ka directed prompt yahan aayega — Kaggle/model ko prompt + guide frame do. Ladai wale scene me blockout reference mat do, sirf prompt do."></textarea>
+  <h3>Generation splitting (15–20 sec hisse, natural cuts)</h3>
+  <pre id="splitPlan"></pre>
+ </div>
  <div class="card"><h2>Quality gates</h2><pre>1. Stills first: cloth close-up quality, no face, correct feet/hands.
 2. Motion test: fast real movement, no still/slow pan.
-3. Export PNG + JSON per shot as control guide for Kaggle T4 pipeline.
+3. Export guide/depth/edge PNG + video + JSON per shot as control guide for Kaggle T4 pipeline.
+4. Fight scene: blockout reference mat do — prompt-from-blockout use karo.
 Firestore: lightweight JSON metadata only, no media.</pre></div>
 </div>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const cfg = await fetch('blockout-shots.json').then(r => r.json());
-const canvas = document.getElementById('gl');
+const $ = id => document.getElementById(id);
+let cfg = await fetch('blockout-shots.json').then(r => r.json());
+try { const saved = JSON.parse(localStorage.getItem('blockout-template') || 'null');
+  if (saved && Array.isArray(saved.shots) && saved.shots.length) cfg = saved; } catch (e) {}
+
+const canvas = $('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, preserveDrawingBuffer: true, antialias: true });
 renderer.setSize(1280, 720, false);
 const scene = new THREE.Scene();
@@ -57,24 +167,13 @@ scene.fog = new THREE.Fog(0xd9c9a3, 30, 90);
 const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 200);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
-
 const sun = new THREE.DirectionalLight(0xffd9a0, 2.6); sun.position.set(-12, 9, 6); scene.add(sun);
 scene.add(new THREE.HemisphereLight(0xbfe3ee, 0xc9a86a, 0.9));
 const rim = new THREE.DirectionalLight(0xffc766, 1.2); rim.position.set(6, 4, -8); scene.add(rim);
-
 const mat = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
 const ground = new THREE.Mesh(new THREE.CircleGeometry(45, 48), mat(0xd9b878));
 ground.rotation.x = -Math.PI / 2; scene.add(ground);
-
-function box(w, h, d, c, x = 0, y = 0, z = 0) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c));
-  m.position.set(x, y, z); scene.add(m); return m;
-}
-function cone(r, h, c, x, y, z) {
-  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 20), mat(c));
-  m.position.set(x, y, z); scene.add(m); return m;
-}
-// Landscape set pieces (toggled per shot)
+function cone(r, h, c, x, y, z) { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 20), mat(c)); m.position.set(x, y, z); scene.add(m); return m; }
 const hill = cone(7, 3.2, 0xc7a15e, 0, 1.6, -2);
 const rocks = new THREE.Group();
 for (let i = 0; i < 14; i++) {
@@ -93,8 +192,6 @@ for (const x of [-5.5, 5.8]) {
   top.position.set(x, 3.9, -3); palms.add(top);
 }
 scene.add(palms);
-
-// Horse block
 const horse = new THREE.Group();
 const hb = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.95, 0.7), mat(0x5d4630)); hb.position.y = 1.35; horse.add(hb);
 const hn = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.5, 0.45), mat(0x5d4630)); hn.position.set(1.35, 1.85, 0); hn.rotation.z = -0.5; horse.add(hn);
@@ -103,15 +200,13 @@ for (const [x, z] of [[-0.85, 0.25], [-0.85, -0.25], [0.85, 0.25], [0.85, -0.25]
   leg.position.set(x, 0.55, z); horse.add(leg);
 }
 horse.position.set(2.6, 0, -0.8); scene.add(horse);
-
-// Faceless character: sand robe, olive shawl, maroon cloth wrap, golden eye-slit
 const hero = new THREE.Group();
 const robe = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.95, 6, 14), mat(0xd6c39a)); robe.position.y = 0.95; hero.add(robe);
 const shawl = new THREE.Mesh(new THREE.ConeGeometry(0.52, 1.05, 14, 1, true), mat(0x6b7245)); shawl.position.y = 1.18; hero.add(shawl);
 const wrap = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), mat(0x5e1f24, 0.75)); wrap.position.y = 1.78; hero.add(wrap);
 const tail = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.62, 0.06), mat(0x5e1f24, 0.8)); tail.position.set(0, 1.42, -0.3); tail.rotation.x = 0.25; hero.add(tail);
-const eye = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.045, 0.02),
-  new THREE.MeshBasicMaterial({ color: 0xffd27a })); eye.position.set(0, 1.83, 0.265); hero.add(eye);
+const eye = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.045, 0.02), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+eye.position.set(0, 1.83, 0.265); hero.add(eye);
 const legs = [];
 for (const s of [-1, 1]) {
   const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.55, 4, 10), mat(0xcbb489));
@@ -120,137 +215,398 @@ for (const s of [-1, 1]) {
 scene.add(hero);
 
 const visibility = {
-  's01-alarm-hillock': { hill: 1, rocks: 0, spring: 0, palms: 0, horse: 0, heroY: 3.05 },
-  's02-sprint-horse': { hill: 0, rocks: 0, spring: 0, palms: 0, horse: 1, heroY: 0 },
-  's03-front-closeup': { hill: 0, rocks: 0, spring: 0, palms: 0, horse: 0, heroY: 0 },
-  's04-archery-pass': { hill: 0, rocks: 1, spring: 0, palms: 0, horse: 0, heroY: 0 },
-  's05-spring-dawn': { hill: 0, rocks: 0, spring: 1, palms: 1, horse: 0, heroY: 0 }
+  's01-alarm-hillock': { hill: 1, heroY: 3.05 },
+  's02-sprint-horse': { horse: 1 },
+  's03-front-closeup': {},
+  's04-archery-pass': { rocks: 1 },
+  's05-spring-dawn': { spring: 1, palms: 1 }
 };
-let current = cfg.shots[0], playing = false, t0 = 0;
-const shotsEl = document.getElementById('shots');
-function buildShotButtons() {
-  shotsEl.innerHTML = '';
-  cfg.shots.forEach((s, i) => {
-    const b = document.createElement('button');
-    b.textContent = `${i + 1}. ${s.title}`;
-    b.onclick = () => selectShot(s);
-    b.dataset.id = s.id; shotsEl.appendChild(b);
-  });
+function visFor(s) {
+  if (visibility[s.id]) return visibility[s.id];
+  const a = (s.action + ' ' + s.assets.join(' ')).toLowerCase(), v = {};
+  if (/pahadi|hill|ooncha/.test(a)) { v.hill = 1; v.heroY = 3.05; }
+  if (/ghoda|horse/.test(a)) v.horse = 1;
+  if (/chattan|rock|raasta|pass/.test(a)) v.rocks = 1;
+  if (/jharna|spring|paani|water/.test(a)) { v.spring = 1; v.palms = 1; }
+  return v;
 }
-buildShotButtons();
-function applyTemplate(t) {
-  if (!t || !Array.isArray(t.shots) || !t.shots.length) throw new Error('template has no shots');
-  Object.assign(cfg, t);
-  buildShotButtons(); selectShot(cfg.shots[0]);
-  localStorage.setItem('blockout-template', JSON.stringify(cfg));
+let current = cfg.shots[0], mode = null, t0 = 0, offset = 0;
+const totalDur = () => cfg.shots.reduce((a, s) => a + s.durationSec, 0);
+const startOf = s => cfg.shots.slice(0, cfg.shots.indexOf(s)).reduce((a, x) => a + x.durationSec, 0);
+function persist() { localStorage.setItem('blockout-template', JSON.stringify(cfg)); }
+function download(name, blob) { const a = document.createElement('a'); a.download = name;
+  a.href = URL.createObjectURL(blob); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+const downloadJSON = (name, obj) => download(name, new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' }));
+
+function buildShotUI() {
+  const el = $('shots'); el.innerHTML = '';
+  cfg.shots.forEach((s, i) => { const b = document.createElement('button');
+    b.textContent = `${i + 1}. ${s.title}`; b.dataset.id = s.id; b.onclick = () => selectShot(s); el.appendChild(b); });
+  const fs = $('filmstrip'); fs.innerHTML = '';
+  cfg.shots.forEach((s, i) => { const d = document.createElement('div'); d.className = 'tile'; d.dataset.id = s.id;
+    d.innerHTML = `<div class="thumb"></div><b>${i + 1}. ${s.title}</b><small>${s.durationSec}s · ${s.cameraMovement.preset}</small><small>${s.camera.angle}</small>`;
+    d.onclick = () => { selectShot(s); seek(startOf(s)); }; fs.appendChild(d); });
+  const cs = $('commentShot'); cs.innerHTML = '';
+  cfg.shots.forEach(s => { const o = document.createElement('option'); o.value = s.id; o.textContent = s.title; cs.appendChild(o); });
+  $('timeline').max = totalDur();
+  renderSplit();
 }
-function selectShot(s) {
-  current = s; playing = false;
+function selectShot(s, keepMode) {
+  current = s; if (!keepMode) mode = null;
   document.querySelectorAll('#shots button').forEach(b => b.classList.toggle('active', b.dataset.id === s.id));
-  const v = visibility[s.id] || {};
+  document.querySelectorAll('.tile').forEach(b => b.classList.toggle('active', b.dataset.id === s.id));
+  $('commentShot').value = s.id;
+  const v = visFor(s);
   hill.visible = !!v.hill; rocks.visible = !!v.rocks; spring.visible = !!v.spring;
   palms.visible = !!v.palms; horse.visible = !!v.horse;
-  hero.position.set(0, v.heroY || 0, 0); hero.rotation.y = 0.35;
+  hero.position.set(0, v.heroY || 0, 0); hero.rotation.set(0, 0.35, 0);
   camera.position.set(...s.camera.position); camera.fov = s.camera.fov; camera.updateProjectionMatrix();
   controls.target.set(...s.camera.lookAt); controls.update();
-  document.getElementById('shotTitle').textContent = s.title;
-  document.getElementById('shotInfo').textContent =
-    `Duration: ${s.durationSec}s · 16:9 landscape\nCamera: ${s.camera.angle}\nPosition: ${s.camera.position.join(', ')} · FOV ${s.camera.fov}\n` +
-    `Lighting: key — ${s.lighting.key}; fill — ${s.lighting.fill}; rim — ${s.lighting.rim}\nCamera movement: ${s.cameraMovement.preset} — ${s.cameraMovement.description}\nAssets: ${s.assets.join(', ')}\nAction: ${s.action}\n\nCinematic prompt (character-consistency):\n${s.cinematicPrompt}`;
+  $('shotTitle').textContent = s.title;
+  $('shotInfo').textContent =
+    `Duration: ${s.durationSec}s · 16:9 landscape\nCamera: ${s.camera.angle}\nPosition: ${s.camera.position.map(n => (+n).toFixed(1)).join(', ')} · FOV ${s.camera.fov}\n` +
+    `Lighting: key — ${s.lighting.key}; fill — ${s.lighting.fill}; rim — ${s.lighting.rim}\nCamera movement: ${s.cameraMovement.preset} — ${s.cameraMovement.description}\nAssets: ${s.assets.join(', ')}\nAction: ${s.action}\n\nCinematic prompt:\n${s.cinematicPrompt}`;
   localStorage.setItem('blockout-last-shot', s.id);
-  drawGuides();
+  drawGuides(); updateTimeLabel(startOf(s));
 }
 function drawGuides() {
-  const g = document.getElementById('guides'), ctx = g.getContext('2d');
-  ctx.clearRect(0, 0, 1280, 720);
-  if (!document.getElementById('guideToggle').checked) return;
+  const g = $('guides'), ctx = g.getContext('2d'); ctx.clearRect(0, 0, 1280, 720);
+  if (!$('guideToggle').checked) return;
   ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
   for (const x of [1280 / 3, 2560 / 3]) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 720); ctx.stroke(); }
   for (const y of [240, 480]) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1280, y); ctx.stroke(); }
   ctx.strokeStyle = 'rgba(255,210,122,.9)'; ctx.strokeRect(64, 36, 1152, 648);
-  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(64, 36, 430, 34);
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(64, 36, 460, 34);
   ctx.fillStyle = '#fff'; ctx.font = '22px system-ui';
   ctx.fillText(`${current.id} · ${current.camera.angle}`, 76, 60);
 }
-document.getElementById('guideToggle').onchange = drawGuides;
-document.getElementById('play').onclick = () => { playing = !playing; t0 = performance.now(); };
-document.getElementById('png').onclick = () => {
-  renderer.render(scene, camera);
-  const out = document.createElement('canvas'); out.width = 1280; out.height = 720;
-  const ctx = out.getContext('2d');
-  ctx.drawImage(renderer.domElement, 0, 0, 1280, 720);
-  ctx.drawImage(document.getElementById('guides'), 0, 0);
-  const a = document.createElement('a');
-  a.download = `${current.id}-guide.png`; a.href = out.toDataURL('image/png'); a.click();
-};
-document.getElementById('json').onclick = () => {
-  const payload = { project: cfg.project, referenceWorkflow: cfg.referenceWorkflow, characterConsistencyPrompt: cfg.characterConsistencyPrompt, character: cfg.character, output: cfg.output, shot: current, kagglePipeline: cfg.kagglePipeline };
-  const a = document.createElement('a');
-  a.download = `${current.id}-shot.json`;
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
-  a.click(); URL.revokeObjectURL(a.href);
+$('guideToggle').onchange = drawGuides;
+function updateTimeLabel(t) { $('timeLabel').textContent = `${t.toFixed(1)}s / ${totalDur()}s · ${current.title}`; $('timeline').value = t; }
+function seek(t) {
+  let acc = 0;
+  for (const s of cfg.shots) { if (t < acc + s.durationSec || s === cfg.shots[cfg.shots.length - 1]) {
+    if (s !== current) selectShot(s, true); offset = Math.min(t - acc, s.durationSec - 0.01); break; } acc += s.durationSec; }
+  updateTimeLabel(t);
+}
+$('timeline').oninput = e => { mode = null; seek(+e.target.value); };
+$('play').onclick = () => { mode = mode === 'shot' ? null : 'shot'; offset = 0; t0 = performance.now(); };
+$('playSeq').onclick = () => { mode = mode === 'seq' ? null : 'seq'; seek(0); t0 = performance.now(); };
+$('saveCam').onclick = () => {
+  current.camera.position = camera.position.toArray().map(n => +n.toFixed(2));
+  current.camera.lookAt = controls.target.toArray().map(n => +n.toFixed(2));
+  current.camera.fov = Math.round(camera.fov); persist(); selectShot(current, true);
+  $('mainStatus').textContent = `✔ Camera angle "${current.title}" me save ho gaya — JSON export me yahi jayega.`;
 };
 
-function downloadCanvas(c, name) { const a = document.createElement('a'); a.download = name; a.href = c.toDataURL('image/png'); a.click(); }
-document.getElementById('depth').onclick = () => {
-  scene.overrideMaterial = new THREE.MeshDepthMaterial();
-  renderer.render(scene, camera); scene.overrideMaterial = null;
+// ---- Toy mode / motion blur / depth of field (labelled approximations) ----
+const origColors = new Map();
+function setToy(on) {
+  scene.traverse(o => { if (!o.isMesh) return;
+    if (!origColors.has(o)) origColors.set(o, o.material.color.getHex());
+    if (!on) { o.material.color.setHex(origColors.get(o)); return; }
+    let c = 0x9a9a9a;
+    if (hero.children.includes(o)) c = o === eye ? 0xffd27a : (o === wrap || o === tail ? 0x8b0000 : 0xe53935);
+    else if (horse.children.includes(o)) c = 0x1e5eff;
+    else if (o === ground) c = 0xdcdcdc;
+    else if (o === spring) c = 0x00bcd4;
+    o.material.color.setHex(c);
+  });
+  scene.background.setHex(on ? 0xcfd8dc : 0x87b5c9);
+}
+$('toyMode').onchange = e => setToy(e.target.checked);
+$('motionBlur').onchange = e => { canvas.style.filter = e.target.checked ? 'blur(0.8px) saturate(1.05)' : ''; };
+$('dofToggle').onchange = e => { $('dof').style.display = e.target.checked ? 'block' : 'none'; };
+
+// ---- Exports ----
+function frameCanvas(withGuides) { renderer.render(scene, camera);
   const out = document.createElement('canvas'); out.width = 1280; out.height = 720;
-  out.getContext('2d').drawImage(renderer.domElement, 0, 0, 1280, 720);
-  downloadCanvas(out, `${current.id}-depth.png`);
-};
-document.getElementById('edge').onclick = () => {
-  renderer.render(scene, camera);
+  const ctx = out.getContext('2d'); ctx.drawImage(renderer.domElement, 0, 0, 1280, 720);
+  if (withGuides) ctx.drawImage($('guides'), 0, 0); return out; }
+const dlCanvas = (c, name) => c.toBlob(b => download(name, b), 'image/png');
+$('png').onclick = () => dlCanvas(frameCanvas(true), `${current.id}-guide.png`);
+$('depth').onclick = () => { scene.overrideMaterial = new THREE.MeshDepthMaterial();
+  const c = frameCanvas(false); scene.overrideMaterial = null; dlCanvas(c, `${current.id}-depth.png`); };
+$('edge').onclick = () => { renderer.render(scene, camera);
   const src = document.createElement('canvas'); src.width = 640; src.height = 360;
   const sctx = src.getContext('2d'); sctx.drawImage(renderer.domElement, 0, 0, 640, 360);
   const img = sctx.getImageData(0, 0, 640, 360), out = sctx.createImageData(640, 360);
   const gray = (x, y) => { const i = (y * 640 + x) * 4; return (img.data[i] + img.data[i + 1] + img.data[i + 2]) / 3; };
   for (let y = 1; y < 359; y++) for (let x = 1; x < 639; x++) {
-    const gx = gray(x + 1, y) - gray(x - 1, y), gy = gray(x, y + 1) - gray(x, y - 1);
-    const v = Math.min(255, Math.abs(gx) + Math.abs(gy)), i = (y * 640 + x) * 4;
-    out.data[i] = out.data[i + 1] = out.data[i + 2] = v; out.data[i + 3] = 255;
-  }
-  sctx.putImageData(out, 0, 0); downloadCanvas(src, `${current.id}-edge.png`);
+    const v = Math.min(255, Math.abs(gray(x + 1, y) - gray(x - 1, y)) + Math.abs(gray(x, y + 1) - gray(x, y - 1)));
+    const i = (y * 640 + x) * 4; out.data[i] = out.data[i + 1] = out.data[i + 2] = v; out.data[i + 3] = 255; }
+  sctx.putImageData(out, 0, 0); dlCanvas(src, `${current.id}-edge.png`); };
+$('json').onclick = () => downloadJSON(`${current.id}-shot.json`,
+  { project: cfg.project, characterConsistencyPrompt: cfg.characterConsistencyPrompt, character: cfg.character,
+    output: cfg.output, shot: current, kagglePipeline: cfg.kagglePipeline });
+$('saveTpl').onclick = () => downloadJSON('blockout-template.json', cfg);
+function applyTemplate(t) {
+  if (!t || !Array.isArray(t.shots) || !t.shots.length) throw new Error('template me shots nahi hain');
+  cfg = Object.assign(cfg, t); persist(); buildShotUI(); selectShot(cfg.shots[0]);
+  $('charPrompt').value = cfg.characterConsistencyPrompt || '';
+}
+$('loadTpl').onchange = async e => { try { applyTemplate(JSON.parse(await e.target.files[0].text()));
+  $('mainStatus').textContent = '✔ Template load ho gaya.'; } catch (err) { alert('Template load failed: ' + err.message); } };
+
+// Blockout video export (WebM via canvas captureStream + MediaRecorder)
+async function recordVideo(kind) {
+  if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+    $('mainStatus').textContent = 'Is browser me video export support nahi hai — Chrome/Edge try karo.'; return; }
+  const dur = kind === 'seq' ? totalDur() : current.durationSec;
+  const stream = canvas.captureStream(24);
+  const mime = ['video/webm;codecs=vp9', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6_000_000 } : undefined);
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  $('mainStatus').textContent = `🎬 Recording ${kind === 'seq' ? 'poori sequence' : 'ye shot'} (${dur}s)… page band mat karo.`;
+  if (kind === 'seq') { seek(0); mode = 'seq'; } else { offset = 0; mode = 'shot'; }
+  t0 = performance.now(); rec.start(200);
+  await new Promise(r => setTimeout(r, dur * 1000 + 250));
+  rec.stop(); await done; mode = null;
+  download(`blockout-${kind === 'seq' ? 'sequence' : current.id}.webm`, new Blob(chunks, { type: 'video/webm' }));
+  $('mainStatus').textContent = '✔ Blockout video download ho gaya — Kaggle/model ko reference do (ladai scene me nahi).';
+}
+$('videoShot').onclick = () => recordVideo('shot');
+$('videoSeq').onclick = () => recordVideo('seq');
+
+// ---- Assets + story -> template (local rule-based shot splitter) ----
+let assetNames = [];
+$('assetFiles').onchange = e => {
+  assetNames = [...e.target.files].map(f => f.name);
+  $('assetPreviews').innerHTML = '';
+  [...e.target.files].forEach(f => { const d = document.createElement('div'); d.className = 'assetPrev';
+    const img = document.createElement('img'); img.src = URL.createObjectURL(f);
+    const s = document.createElement('small'); s.textContent = f.name; d.append(img, s); $('assetPreviews').appendChild(d); });
 };
-document.getElementById('saveTpl').onclick = () => {
-  const a = document.createElement('a'); a.download = 'blockout-template.json';
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' })); a.click();
+$('charPrompt').value = cfg.characterConsistencyPrompt || '';
+const CAMS = [
+  { preset: 'dolly-in', angle: 'low-angle hero', position: [0, 1.4, 9], lookAt: [0, 1.6, 0], fov: 45 },
+  { preset: 'tracking pan', angle: 'side tracking', position: [0, 1.6, 10], lookAt: [0, 1.2, 0], fov: 42 },
+  { preset: 'zoom-in', angle: 'front close-up', position: [0, 1.8, 3.2], lookAt: [0, 1.7, 0], fov: 38 },
+  { preset: 'crane-down + orbit', angle: 'high to low reveal', position: [6, 6, 8], lookAt: [0, 1, 0], fov: 46 },
+  { preset: 'orbit arc', angle: 'golden-hour wide', position: [-7, 2.4, 7], lookAt: [0, 1.3, 0], fov: 44 }
+];
+function storyToTemplate(story) {
+  let parts = story.split(/(?<=[.!?।])\s+/).map(s => s.trim()).filter(s => s.length > 8);
+  if (parts.length < 3) parts = story.split(/[,;]\s*/).map(s => s.trim()).filter(s => s.length > 8);
+  if (!parts.length) throw new Error('kahani likho pehle');
+  parts = parts.slice(0, 7);
+  const charP = $('charPrompt').value.trim() || cfg.characterConsistencyPrompt;
+  const shots = parts.map((p, i) => { const c = CAMS[i % CAMS.length];
+    return { id: `s${String(i + 1).padStart(2, '0')}-story`, title: p.slice(0, 42),
+      durationSec: Math.max(3, Math.min(6, Math.round(p.split(/\s+/).length / 3))),
+      camera: { angle: c.angle, position: [...c.position], lookAt: [...c.lookAt], fov: c.fov },
+      cameraMovement: { preset: c.preset, description: `${c.preset} — action ke saath camera, har second movement` },
+      lighting: { key: 'warm dawn sun', fill: 'soft sky fill', rim: 'golden rim on cloth' },
+      assets: assetNames.length ? assetNames : ['desert', 'hero'],
+      action: p, cinematicPrompt: `${charP}. Scene: ${p}. Camera: ${c.angle}, ${c.preset}. Real fast motion every second, no static pan, no text, no watermark.`,
+      cameraKeyframes: [{ t: 0, position: [...c.position] }, { t: 1, position: c.position.map(n => +(n * 0.8).toFixed(1)) }],
+      guideExports: ['guide-png', 'depth-png', 'edge-png', 'video-webm'] }; });
+  return { ...cfg, project: cfg.project, characterConsistencyPrompt: charP, shots,
+    story, generatedBy: 'local rule-based shot splitter (free page)' };
+}
+$('genTemplate').onclick = () => { try {
+    applyTemplate(storyToTemplate($('storyText').value));
+    $('genStatus').textContent = `✔ Template ban gaya: ${cfg.shots.length} shots, kul ${totalDur()}s. Ab comments se theek karo, phir Done reviewing.`;
+  } catch (err) { $('genStatus').textContent = err.message; } };
+
+// ---- Frame comments + local auto-fix + versions ----
+let comments = JSON.parse(localStorage.getItem('blockout-comments') || '[]');
+let versions = JSON.parse(localStorage.getItem('blockout-versions') || '[]');
+if (!versions.length) versions = [{ name: 'V1', cfg: JSON.parse(JSON.stringify(cfg)) }];
+let commentImgData = '';
+$('commentImg').onchange = e => { const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { commentImgData = r.result;
+    $('commentImgPrev').innerHTML = `<img src="${commentImgData}" style="max-width:180px;border-radius:8px">`; };
+  r.readAsDataURL(f); };
+function autoFix(shot, text) {
+  const t = text.toLowerCase(), applied = [];
+  const scaleCam = f => { shot.camera.position = shot.camera.position.map(n => +(n * f).toFixed(2)); };
+  if (/closer|paas|zoom in|nazdeek/.test(t)) { scaleCam(0.8); applied.push('camera closer'); }
+  if (/farther|door|wide|zoom out/.test(t)) { scaleCam(1.25); applied.push('camera farther/wide'); }
+  if (/neeche|lower|low angle/.test(t)) { shot.camera.position[1] = +(shot.camera.position[1] * 0.6).toFixed(2); shot.camera.angle = 'low-angle hero'; applied.push('camera neeche (low angle)'); }
+  if (/ooncha|upar|higher|high angle/.test(t)) { shot.camera.position[1] = +(shot.camera.position[1] * 1.5).toFixed(2); applied.push('camera ooncha'); }
+  if (/left|baayein/.test(t)) { shot.camera.position[0] -= 2; applied.push('camera left'); }
+  if (/right|daayein/.test(t)) { shot.camera.position[0] += 2; applied.push('camera right'); }
+  if (/text hata|remove text|no text/.test(t)) { $('guideToggle').checked = false; drawGuides();
+    if (!/no text/.test(shot.cinematicPrompt)) shot.cinematicPrompt += ' No on-screen text.';
+    applied.push('guides/text off + prompt me no-text'); }
+  if (/seedha|straight|jhukna nahi|no crouch/.test(t)) { shot.action += ' (seedha khada, no crouch)';
+    shot.cinematicPrompt += ' Standing straight, no crouch.'; applied.push('seedha khada (action/prompt)'); }
+  if (/tez|faster|fast/.test(t)) { shot.durationSec = Math.max(2, Math.round(shot.durationSec * 0.8));
+    shot.action += ' (tez movement)'; applied.push(`tez — duration ${shot.durationSec}s`); }
+  if (/dheere|slow/.test(t)) { shot.durationSec = Math.min(10, Math.round(shot.durationSec * 1.3));
+    applied.push(`dheere — duration ${shot.durationSec}s`); }
+  if (/kapda|cloth|close-up|closeup/.test(t)) { scaleCam(0.55); shot.camera.angle = 'front close-up';
+    applied.push('cloth close-up camera'); }
+  return applied;
+}
+function renderComments() {
+  $('commentList').innerHTML = comments.map((c, i) =>
+    `<div class="comment"><b>#${i + 1} · ${c.shotTitle}</b><br>${c.text}` +
+    (c.img ? `<img src="${c.img}">` : '') +
+    `<br><small>${c.applied && c.applied.length ? '✔ Auto-fix: ' + c.applied.join(', ') : 'Note saved — AI server aane par ye bhi auto-fix hoga'}</small></div>`).join('')
+    || '<small>Abhi koi comment nahi.</small>';
+  localStorage.setItem('blockout-comments', JSON.stringify(comments.map(c => ({ ...c, img: '' }))));
+}
+$('addComment').onclick = () => {
+  const text = $('commentText').value.trim(); if (!text) return;
+  const shot = cfg.shots.find(s => s.id === $('commentShot').value) || current;
+  const c = { shotId: shot.id, shotTitle: shot.title, text, img: commentImgData, applied: [] };
+  comments.push(c); renderComments();
+  $('versionStatus').textContent = 'AI background me theek kar raha hai… (local auto-fix)';
+  setTimeout(() => { c.applied = autoFix(shot, text); persist(); buildShotUI();
+    if (shot === current) selectShot(shot, true); renderComments();
+    $('versionStatus').textContent = c.applied.length
+      ? `✔ Fix lag gaya: ${c.applied.join(', ')}. Aur comments karo ya Done reviewing dabao.`
+      : 'Comment save ho gaya; is par local fix nahi hai — AI server judne par hoga.'; }, 600);
+  $('commentText').value = ''; commentImgData = ''; $('commentImgPrev').innerHTML = ''; $('commentImg').value = '';
 };
-document.getElementById('loadTpl').onchange = async (e) => {
-  try { applyTemplate(JSON.parse(await e.target.files[0].text())); } catch (err) { alert('Template load failed: ' + err.message); }
+function renderVersions() {
+  $('versionSel').innerHTML = versions.map((v, i) => `<option value="${i}">${v.name}</option>`).join('');
+  $('versionSel').value = versions.length - 1;
+  localStorage.setItem('blockout-versions', JSON.stringify(versions));
+}
+$('doneReview').onclick = () => {
+  versions.push({ name: `V${versions.length + 1}`, cfg: JSON.parse(JSON.stringify(cfg)) });
+  renderVersions();
+  $('versionStatus').textContent = `✔ ${versions[versions.length - 1].name} ban gaya — saari corrections ke saath. Purana version upar se chun kar dekh sakte ho.`;
 };
-document.getElementById('aiGo').onclick = async () => {
-  const status = document.getElementById('aiStatus');
-  status.textContent = 'AI template bana/fix kar raha hai…';
+$('versionSel').onchange = e => { const v = versions[+e.target.value]; if (!v) return;
+  cfg = JSON.parse(JSON.stringify(v.cfg)); persist(); buildShotUI(); selectShot(cfg.shots[0]);
+  $('charPrompt').value = cfg.characterConsistencyPrompt || '';
+  $('versionStatus').textContent = `${v.name} khul gaya.`; };
+
+// ---- AI panel: server if available, honest local fallback ----
+$('aiGo').onclick = async () => {
+  const provider = $('aiProvider').value, prompt = $('aiPrompt').value.trim();
+  const status = $('aiStatus'); if (!prompt) { status.textContent = 'Pehle likho kya banana/fix karna hai.'; return; }
+  status.textContent = `${provider === 'Muse' ? 'Muse' : 'Gemini'} ko bhej raha hai…`;
   try {
     const r = await fetch('/api/blockout-ai', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ provider: document.getElementById('aiProvider').value, prompt: document.getElementById('aiPrompt').value, current: cfg }) });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      body: JSON.stringify({ provider, prompt, current: cfg }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
     applyTemplate(j.template);
-    status.textContent = `Done — ${j.provider} ne template apply kar diya (${j.template.shots.length} shots).`;
-  } catch (err) { status.textContent = 'AI helper is free page par available nahi hai — dashboard server se chalega. Scene/shots/export yahi kaam kar rahe hain.'; }
+    status.textContent = `✔ Done — ${j.provider} ne template apply kar diya (${j.template.shots.length} shots).`;
+  } catch (err) {
+    // Free page: no server yet. Local fallback so kaam ruke nahi.
+    try {
+      if (/fix|theek|closer|farther|neeche|text|seedha|tez|dheere/i.test(prompt) && !/template|kahani|story|banao/i.test(prompt)) {
+        const applied = autoFix(current, prompt); persist(); buildShotUI(); selectShot(current, true);
+        status.textContent = `AI server abhi pending hai (free route) — local auto-fix laga diya: ${applied.join(', ') || 'koi rule match nahi hua'}.`;
+      } else {
+        applyTemplate(storyToTemplate(prompt.length > 40 ? prompt : ($('storyText').value || prompt)));
+        status.textContent = `AI server abhi pending hai (free route) — local template-maker se ${cfg.shots.length} shots ban gaye. Server judte hi yahi panel ${provider === 'Muse' ? 'Muse' : 'Gemini'} se banayega.`;
+      }
+    } catch (e2) { status.textContent = 'AI server pending hai; kahani wale box me kahani likh kar "Template banao" dabao.'; }
+  }
 };
+
+// ---- Prompt-from-blockout + generation splitting ----
+function splitPlan() {
+  const chunks = []; let cur = [], t = 0;
+  for (const s of cfg.shots) {
+    if (t + s.durationSec > 20 && cur.length) { chunks.push({ shots: cur, sec: t }); cur = []; t = 0; }
+    cur.push(s); t += s.durationSec;
+  }
+  if (cur.length) { // chhota aakhri hissa pichle me mila do agar 20 ke andar rahe
+    if (chunks.length && t < 8 && chunks[chunks.length - 1].sec + t <= 20) {
+      chunks[chunks.length - 1].shots.push(...cur); chunks[chunks.length - 1].sec += t;
+    } else chunks.push({ shots: cur, sec: t });
+  }
+  return chunks;
+}
+function renderSplit() {
+  $('splitPlan').textContent = splitPlan().map((c, i) =>
+    `Generation ${i + 1}: ${c.sec}s — ${c.shots.map(s => s.title).join(' → ')} (natural cut par todo)`).join('\n')
+    + `\nKul: ${totalDur()}s, ${cfg.shots.length} shots`;
+}
+$('promptBtn').onclick = () => {
+  const head = `DIRECTED PROMPTS — ${cfg.project}\nCharacter (har shot same): ${cfg.characterConsistencyPrompt}\n` +
+    `Rule: real fast motion every second, no static image pan, no face visible, no text/watermark. Fight scene me blockout reference mat do.\n`;
+  $('promptOut').value = head + cfg.shots.map((s, i) =>
+    `\nSHOT ${i + 1} (${s.durationSec}s) ${s.title}\nPrompt: ${s.cinematicPrompt}\nCamera: ${s.camera.angle}, ${s.cameraMovement.preset} — ${s.cameraMovement.description}\nLighting: ${s.lighting.key}; ${s.lighting.rim}\nGuide: ${s.id}-guide.png + depth/edge + blockout video reference`).join('\n')
+    + `\n\nGENERATIONS:\n` + $('splitPlan').textContent;
+};
+$('promptCopy').onclick = async () => { if (!$('promptOut').value) $('promptBtn').onclick();
+  await navigator.clipboard.writeText($('promptOut').value); $('mainStatus').textContent = '✔ Prompts copy ho gaye.'; };
+$('promptDl').onclick = () => { if (!$('promptOut').value) $('promptBtn').onclick();
+  download('directed-prompts.txt', new Blob([$('promptOut').value], { type: 'text/plain' })); };
+
+// ---- Daily ayat queue ----
+const dailyFields = ['dEp', 'dAyat', 'dSlot', 'dHook', 'dBeats'];
+function saveDaily() {
+  const d = {}; dailyFields.forEach(id => d[id] = $(id).value);
+  document.querySelectorAll('.dchk').forEach(c => d[c.id] = c.checked);
+  localStorage.setItem('daily-ayat', JSON.stringify(d));
+  $('badge').textContent = `Episode ${$('dEp').value || ''}`;
+}
+function loadDaily() {
+  try { const d = JSON.parse(localStorage.getItem('daily-ayat') || '{}');
+    dailyFields.forEach(id => { if (d[id] !== undefined) $(id).value = d[id]; });
+    document.querySelectorAll('.dchk').forEach(c => { if (d[c.id] !== undefined) c.checked = d[c.id]; });
+  } catch (e) {}
+  saveDaily();
+}
+dailyFields.forEach(id => $(id).addEventListener('input', saveDaily));
+document.querySelectorAll('.dchk').forEach(c => c.addEventListener('change', saveDaily));
+$('dailyPack').onclick = () => {
+  if (!$('promptOut').value) $('promptBtn').onclick();
+  const ep = $('dEp').value, ayat = $('dAyat').value, hook = $('dHook').value;
+  const pack = {
+    episode: +ep || ep, episodeBadge: `Episode ${ep}`, ayatRef: ayat, hook,
+    publishSlotIST: $('dSlot').value, identity: 'Ayat Se Zindagi (anonymous only)',
+    scriptBeats: $('dBeats').value.split('\n').filter(Boolean),
+    voice: 'original series voice (avocado_v2:MAI_03, Hindi, speed 95) — substitute mat karo',
+    verifiedTextRule: 'Arabic + Hindi meaning verified source (alquran.cloud) se, model se generate nahi',
+    characterConsistencyPrompt: cfg.characterConsistencyPrompt,
+    shots: cfg.shots, directedPrompts: $('promptOut').value,
+    generations: splitPlan().map((c, i) => ({ generation: i + 1, seconds: c.sec, shots: c.shots.map(s => s.id) })),
+    captionsPlaceholder: cfg.shots.map(s => ({ shot: s.id, caption: 'TODO: narration ke exact shabd yahan' })),
+    thumbnailText: hook, titleSuggestion: `${hook} | ${ayat} | Episode ${ep}`,
+    hashtags: ['#AyatSeZindagi', '#Quran', '#IslamicReminder', '#Hindi', '#Shorts'],
+    platforms: { youtube: '@AyatSeZindagiHindi', facebook: 'Ayat Se Zindagi Page',
+      instagram: '@ayatsezindagi.hindi', drive: 'episode-wise folder, final pehle Drive me' },
+    qcGates: ['stills: cloth quality/no face/feet-hands', 'motion: tez asli movement',
+      'original voice', 'verified ayat text', 'owner approval before publish']
+  };
+  downloadJSON(`daily-pack-episode-${ep}.json`, pack);
+  $('dailyStatus').textContent = `✔ Daily pack download ho gaya — Episode ${ep}, ${ayat}. Kaggle pipeline ko ye JSON + guide frames do.`;
+};
+
+// ---- Animation ----
+function poseAt(s, t) {
+  const p = Math.min(1, t / s.durationSec), v = visFor(s);
+  const run = /bhaag|sprint|run|chase|tez/.test((s.action + s.id).toLowerCase());
+  hero.position.x = run ? -6 + p * 12 : 0;
+  hero.position.y = (v.heroY || 0) + (run ? Math.abs(Math.sin(t * 9)) * 0.14 : Math.sin(t * 1.6) * 0.02);
+  hero.rotation.y = run ? Math.PI / 2 : 0.35 + Math.sin(t * 0.8) * 0.12;
+  legs[0].rotation.x = run ? Math.sin(t * 9) * 0.9 : 0;
+  legs[1].rotation.x = run ? -Math.sin(t * 9) * 0.9 : 0;
+  shawl.rotation.z = Math.sin(t * (run ? 7 : 1.8)) * (run ? 0.16 : 0.05);
+  if (horse.visible) horse.position.x = 4.5 - p * 7;
+  const mv = s.cameraMovement.preset;
+  if (mv.includes('dolly') || mv.includes('zoom'))
+    camera.position.lerp(new THREE.Vector3(...s.camera.position).multiplyScalar(0.72), 0.02);
+  if (mv.includes('orbit') || mv.includes('arc')) { const a = p * 0.8;
+    const r = Math.hypot(s.camera.position[0], s.camera.position[2]);
+    camera.position.x = Math.sin(a) * r; camera.position.z = Math.cos(a) * r; }
+  if (mv.includes('crane')) camera.position.y = s.camera.position[1] * (1 - p * 0.55);
+  if (mv.includes('tracking')) camera.position.x = hero.position.x * 0.55;
+}
 function animate(now) {
   requestAnimationFrame(animate);
-  const v = visibility[current.id] || {};
-  if (playing) {
-    const t = ((now - t0) / 1000) % current.durationSec, p = t / current.durationSec;
-    const run = ['s02-sprint-horse', 's04-archery-pass'].includes(current.id);
-    hero.position.x = run ? -6 + p * 12 : 0;
-    hero.position.y = (v.heroY || 0) + (run ? Math.abs(Math.sin(t * 9)) * 0.14 : Math.sin(t * 1.6) * 0.02);
-    hero.rotation.y = run ? Math.PI / 2 : 0.35 + Math.sin(t * 0.8) * 0.12;
-    legs[0].rotation.x = run ? Math.sin(t * 9) * 0.9 : 0;
-    legs[1].rotation.x = run ? -Math.sin(t * 9) * 0.9 : 0;
-    shawl.rotation.z = Math.sin(t * (run ? 7 : 1.8)) * (run ? 0.16 : 0.05);
-    if (horse.visible) horse.position.x = 4.5 - p * 7;
-    const mv = current.cameraMovement.preset;
-    if (mv.includes('dolly') || mv.includes('zoom')) { camera.position.lerp(new THREE.Vector3(...current.camera.position).multiplyScalar(0.72), 0.02); }
-    if (mv.includes('orbit') || mv.includes('arc')) { const a = p * 0.8; const r = Math.hypot(current.camera.position[0], current.camera.position[2]); camera.position.x = Math.sin(a) * r; camera.position.z = Math.cos(a) * r; }
-    if (mv.includes('crane')) { camera.position.y = current.camera.position[1] * (1 - p * 0.55); }
+  if (mode === 'shot') {
+    const t = offset + (now - t0) / 1000;
+    if (t >= current.durationSec) { mode = null; poseAt(current, current.durationSec - 0.01); }
+    else { poseAt(current, t); updateTimeLabel(startOf(current) + t); }
+  } else if (mode === 'seq') {
+    const t = (now - t0) / 1000;
+    if (t >= totalDur()) { mode = null; seek(totalDur() - 0.05); }
+    else { seek(t); poseAt(current, offset); }
   }
   controls.update(); renderer.render(scene, camera);
 }
+buildShotUI(); renderComments(); renderVersions(); loadDaily();
 selectShot(cfg.shots.find(s => s.id === localStorage.getItem('blockout-last-shot')) || cfg.shots[0]);
 requestAnimationFrame(animate);
 </script>
