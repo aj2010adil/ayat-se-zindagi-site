@@ -39,6 +39,82 @@
 <p>Faceless character: maroon cloth wrap, golden eye-glow, sand robe, olive shawl. Drag to orbit, scroll to zoom.
 Reference workflow: assets + kahani → blockout → frame comments → Done reviewing (naya version) → export → Kaggle.</p>
 
+<div class="card" id="sab-approvals" style="margin:14px 0;border:3px solid #c9a227;background:#1a1a12">
+<h2>✅ Sab Pending Approvals — ek jagah, ek hi approval</h2>
+<p><b>Chat me baar-baar approval nahi manga jayega.</b> Neeche saare pending faisle ek saath hain.
+Ya to ek click me <b>“Sab approve”</b> dabayein, ya kisi item par alag se Haan/Na chunein.
+Har faisla is browser me timestamp ke saath save hota hai. Phir <b>Summary copy</b> karke Muse ko bhej dein — bas, wahi final approval hoga.</p>
+<button id="sabApproveAll" class="gold" style="font-size:17px;padding:12px 22px;font-weight:700">✅ Sab approve (10/10 Haan)</button>
+<button id="sabReset" class="secondary">↺ Faisle reset karo</button>
+<p class="status" id="sabStatus"></p>
+<div id="sabItems"></div>
+<h3>📋 Summary (Muse ko bhejne ke liye)</h3>
+<textarea id="sabSummary" readonly style="min-height:150px"></textarea><br>
+<button id="sabCopy" class="gold" style="font-size:16px;padding:10px 20px;font-weight:700">📋 Summary copy karo</button>
+<small>Copy karke chat/WhatsApp me Muse ko paste kar dein. Jab tak summary nahi aati, kuch publish/start nahi hoga.</small>
+</div>
+<script>
+(function(){
+ var ITEMS=[
+  ["ep6-yt","1. Episode 6 YouTube par agle 19:00 IST slot par public karna"],
+  ["ep7-v2","2. Episode 7 v2 publish order me lagana (Ep6 ke baad, 19:00 IST slot)"],
+  ["ep8","3. Episode 8 publish karna (Ep7 ke baad, serial order me)"],
+  ["urdu","4. Urdu voice samples banana + Episode 1 ka Urdu pilot banana"],
+  ["whatsapp","5. WhatsApp Channel banana (Ayat Se Zindagi naam se)"],
+  ["snap-moj","6. Snapchat / Moj account banana (anonymous Ayat Se Zindagi identity se)"],
+  ["fatiha","7. Long Fatiha: mushaf clip + nasheed + scholar review — teeno aage badhana"],
+  ["sahaba","8. Sahaba motion clip aate hi pilot aage badhana (motion QC pass hone par)"],
+  ["fb-ig-cadence","9. FB/IG weekly goal ke liye roz post cadence chalana"],
+  ["drive","10. Drive archive ko quality folders me organize karna"]
+ ];
+ var KEY="ayat-sab-approvals-v1";
+ function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+ function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+ function fmt(ts){try{return new Date(ts).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})+" IST"}catch(e){return ts}}
+ function render(){
+  var d=load(),box=document.getElementById("sabItems");box.innerHTML="";
+  var haan=0,na=0;
+  ITEMS.forEach(function(it){
+   var rec=d[it[0]];
+   if(rec&&rec.decision==="haan")haan++; if(rec&&rec.decision==="na")na++;
+   var row=document.createElement("div");
+   row.style.cssText="border:1px solid #555;border-radius:10px;padding:10px;margin:8px 0;background:#141414";
+   var st=rec?(rec.decision==="haan"?"✅ HAAN":"❌ NA")+" — "+fmt(rec.ts):"⏳ faisla baki";
+   row.innerHTML="<b></b><br><small></small><br>";
+   row.querySelector("b").textContent=it[1];
+   row.querySelector("small").textContent=st;
+   var bh=document.createElement("button");bh.textContent="✔ Haan";
+   if(rec&&rec.decision==="haan")bh.className="active";
+   bh.onclick=function(){var x=load();x[it[0]]={decision:"haan",ts:new Date().toISOString()};save(x);render();};
+   var bn=document.createElement("button");bn.textContent="✖ Na";bn.className="secondary";
+   if(rec&&rec.decision==="na")bn.className="active";
+   bn.onclick=function(){var x=load();x[it[0]]={decision:"na",ts:new Date().toISOString()};save(x);render();};
+   row.appendChild(bh);row.appendChild(bn);box.appendChild(row);
+  });
+  document.getElementById("sabStatus").textContent="Faisla ho gaya: "+(haan+na)+"/10 (Haan "+haan+", Na "+na+", baki "+(10-haan-na)+")";
+  var lines=["Ayat Se Zindagi — Sab Approvals summary","Copy time: "+fmt(new Date().toISOString()),""];
+  ITEMS.forEach(function(it){var rec=d[it[0]];
+   lines.push(it[1]+" => "+(rec?(rec.decision==="haan"?"HAAN":"NA")+" ("+fmt(rec.ts)+")":"FAISLA BAKI"));});
+  lines.push("","Total: Haan "+haan+"/10, Na "+na+"/10, Baki "+(10-haan-na)+"/10");
+  document.getElementById("sabSummary").value=lines.join("\n");
+ }
+ document.getElementById("sabApproveAll").onclick=function(){
+  var d=load(),now=new Date().toISOString();
+  ITEMS.forEach(function(it){d[it[0]]={decision:"haan",ts:now};});
+  save(d);render();
+  document.getElementById("sabStatus").textContent="✅ Sab 10 approve ho gaye — "+fmt(now)+". Ab Summary copy karke Muse ko bhej dein.";
+ };
+ document.getElementById("sabReset").onclick=function(){save({});render();};
+ document.getElementById("sabCopy").onclick=function(){
+  var t=document.getElementById("sabSummary");t.select();t.setSelectionRange(0,99999);
+  function done(){document.getElementById("sabStatus").textContent="📋 Summary copy ho gayi — Muse ko paste karke bhej dein.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand("copy");done();});}
+  else{document.execCommand("copy");done();}
+ };
+ render();
+})();
+</script>
+
 <div class="card" style="margin:14px 0"><h2>📅 Daily Ayat Queue — aaj ka episode</h2>
  <div class="row" style="margin:0">
   <div style="flex:2;min-width:300px">
