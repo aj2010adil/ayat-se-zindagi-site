@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayat Se Zindagi — Dashboard (free static)</title>
+<style>
+:root{--bg:#031c24;--card:#062a36;--gold:#ffd76e;--text:#eef4f6;--muted:#b2c5cb;--border:rgba(255,215,110,.22);--red:#ff7b72;--amber:#ffb86b;--green:#7ee2a8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text);padding:20px}
+.wrap{max-width:900px;margin:auto}h1{color:var(--gold);font-size:22px}h2{font-size:17px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0}
+.muted{color:var(--muted);font-size:13px}.badge{padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--border)}
+.ok{color:var(--green)}.slow,.stale{color:var(--amber)}.stuck{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--border);text-align:left}
+a{color:var(--gold)}progress{width:100%}
+</style></head><body><div class="wrap">
+<h1>Ayat Se Zindagi — Dashboard</h1>
+<p class="muted">Free static page (GitHub Pages). Data <code>data.json</code> se aata hai, GitHub Actions refresh karta hai.
+<a href="blockout.html">Blockout / Owner Review page →</a></p>
+<div id="meta" class="card">Data load ho raha hai…</div>
+<h2>Agent activity (stuck detection)</h2><div id="agents"></div>
+<h2>Videos / views</h2><div id="videos" class="card"></div>
+<h2>Long video progress</h2><div id="long" class="card"></div>
+<script>
+const esc=s=>String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("data.json?t="+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ document.getElementById("meta").innerHTML=
+  `Data bana: <b>${esc(d.generated_at)}</b> · Board update: ${esc(d.board_updated_at)} `+
+  `(${esc(d.board_age_hours)} ghante purana) <span class="badge ${esc(d.board_health)}">${esc(d.board_health)}</span>`+
+  (d.stuck_agents?.length?`<br><span class="stuck">⚠ Stuck agent (48h+ khamosh): ${esc(d.stuck_agents.join(", "))}</span>`:"");
+ document.getElementById("agents").innerHTML=(d.agents||[]).map(a=>
+  `<div class="card"><b>${esc(a.id)}</b> <span class="badge ${esc(a.health)}">${esc(a.health)}</span>
+   <span class="muted">last seen ${esc(a.last_seen)} (${esc(a.age_hours)}h pehle)</span>
+   <div class="muted">${esc(a.last_task)}</div></div>`).join("")||"Agent data nahi hai.";
+ document.getElementById("videos").innerHTML="<table><tr><th>Video</th><th>YT</th><th>FB</th><th>IG</th><th>Views (known)</th></tr>"+
+  (d.videos||[]).map(v=>`<tr><td>${esc(v.title)}</td>`+
+   ["youtube","facebook","instagram"].map(p=>{const x=v.platforms?.[p]||{};
+     return `<td>${x.url?`<a href="${esc(x.url)}">${esc(x.status)}</a>`:esc(x.status)}</td>`}).join("")+
+   `<td>${esc(v.views_total_known)} <span class="muted">${esc(JSON.stringify(v.views_by_platform||{}))}</span></td></tr>`).join("")+"</table>";
+ const L=d.long_video||{};
+ document.getElementById("long").innerHTML=`<b>${esc(L.series)}</b> — ${esc(L.parts_done)}/${esc(L.total_parts)} parts, ${esc(L.overall_percent)}%
+  <progress max="100" value="${Number(L.overall_percent)||0}"></progress><div class="muted">${esc(L.honest_state)}</div>`+
+  (L.parts||[]).map(p=>`<div>Part ${esc(p.part)}: ${esc(p.title)} — ${esc(p.percent)}%</div>`).join("");
+}).catch(e=>{document.getElementById("meta").innerHTML=
+ `<span class="stuck">data.json load nahi hua (${esc(e.message)}).</span> Workflow activate hua hai ya nahi, docs/FREE-DASHBOARD-DEPLOY.md dekho.`});
+</script></div></body></html>

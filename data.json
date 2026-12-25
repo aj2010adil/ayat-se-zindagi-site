@@ -1,0 +1,753 @@
+{
+  "generated_at": "2026-12-25T02:25:35.555324+00:00",
+  "source": "github_actions_or_manual: scripts/build_dashboard_data.py",
+  "dashboard": {
+    "mode": "free_static_github_pages",
+    "page": "https://aj2010adil.github.io/ayat-se-zindagi-site/dashboard.html",
+    "blockout": "https://aj2010adil.github.io/ayat-se-zindagi-site/blockout.html",
+    "cloud_run": "retired_from_critical_path (Starter Tier, Artifact Registry billing risk declined; see docs/FREE-DASHBOARD-DEPLOY.md)"
+  },
+  "board_updated_at": "2026-12-23T21:35:00+05:30",
+  "board_age_hours": 34.3,
+  "board_health": "ok",
+  "identity": {
+    "youtube": "@AyatSeZindagiHindi",
+    "facebook": "@AyatSeZindagiHindi",
+    "instagram": "@ayatsezindagi.hindi"
+  },
+  "videos": [
+    {
+      "id": "ep01",
+      "title": "Episode 1 — Al-Fatiha 1",
+      "track": "ayat",
+      "platforms": {
+        "youtube": {
+          "status": "live",
+          "url": "https://youtube.com/shorts/OkHNuNFMYls"
+        },
+        "facebook": {
+          "status": "live",
+          "url": null
+        },
+        "instagram": {
+          "status": "pending",
+          "url": null
+        }
+      },
+      "views_by_platform": {
+        "facebook": 2,
+        "youtube": 234
+      },
+      "views_total_known": 236,
+      "drive_url": "https://drive.google.com/file/d/1ATzQu9kybrE5TMstXK8RDaeSHcVFhyPy/view?usp=drivesdk"
+    },
+    {
+      "id": "ep02",
+      "title": "Episode 2 — Al-Fatiha",
+      "track": "ayat",
+      "platforms": {
+        "youtube": {
+          "status": "live",
+          "url": null
+        },
+        "facebook": {
+          "status": "live",
+          "url": null
+        },
+        "instagram": {
+          "status": "pending",
+          "url": null
+        }
+      },
+      "views_by_platform": {
+        "facebook": 256
+      },
+      "views_total_known": 256,
+      "drive_url": "https://drive.google.com/file/d/1itiqR1rID7esGkqDzuoEdNp6Aq24SPsx/view?usp=drivesdk"
+    },
+    {
+      "id": "ep03",
+      "title": "Episode 3 — Al-Fatiha",
+      "track": "ayat",
+      "platforms": {
+        "youtube": {
+          "status": "live",
+          "url": null
+        },
+        "facebook": {
+          "status": "live",
+          "url": null
+        },
+        "instagram": {
+          "status": "pending",
+          "url": null
+        }
+      },
+      "views_by_platform": {
+        "facebook": 0
+      },
+      "views_total_known": null,
+      "drive_url": "https://drive.google.com/file/d/1y3H_UNJ-LNeHpE8HvfVoQqpUMvd9kvfm/view?usp=drivesdk"
+    },
+    {
+      "id": "ep04",
+      "title": "Episode 4 — Al-Fatiha 6-7",
+      "track": "ayat",
+      "platforms": {
+        "youtube": {
+          "status": "live",
+          "url": "https://youtube.com/shorts/xGxFCzhM4jg"
+        },
+        "facebook": {
+          "status": "live",
+          "url": null
+        },
+        "instagram": {
+          "status": "pending",
+          "url": null
+        }
+      },
+      "views_by_platform": {
+        "facebook": 2,
+        "youtube": 1
+      },
+      "views_total_known": 3,
+      "drive_url": "https://drive.google.com/file/d/165d48hdei5EIl3P9cfE2wya2GoVX-RzK/view?usp=drivesdk"
+    },
+    {
+      "id": "ep05",
+      "title": "Episode 5 — Al-Baqarah 1-5",
+      "track": "ayat",
+      "platforms": {
+        "youtube": {
+          "status": "live",
+          "url": "https://youtube.com/shorts/YIoLhP585xE"
+        },
+        "facebook": {
+          "status": "live",
+          "url": null
+        },
+        "instagram": {
+          "status": "live",
+          "url": "https://www.instagram.com/ayatsezindagi.hindi/reel/DhRwu59A2kV/"
+        }
+      },
+      "views_by_platform": {
+        "facebook": 207,
+        "youtube": 2,
+        "instagram_likes": 2
+      },
+      "views_total_known": 211,
+      "drive_url": "https://drive.google.com/file/d/1a_uYMnndvMolnletXGeEXrDdof8zG8Rk/view?usp=drivesdk"
+    },
+    {
+      "id": "ep06",
+      "title": "Episode 6 — Al-Baqarah 6-7",
+      "track": "ayat",
+      "platforms": {
+        "youtube": {
+          "status": "private",
+          "url": "https://youtube.com/shorts/gMaUr-40HUY"
+        },
+        "facebook": {
+          "status": "live",
+          "url": "https://facebook.com/reel/1081279881648417/"
+        },
+        "instagram": {
+          "status": "live",
+          "url": "https://www.instagram.com/ayatsezindagi.hindi/reel/DhRwb8ugCaU/"
+        }
+      },
+      "views_by_platform": {
+        "facebook": 237,
+        "instagram_likes": 2
+      },
+      "views_total_known": 239,
+      "drive_url": "https://drive.google.com/file/d/1kCK8cpZeeOXvq0mufLirup4tnG_wSBku/view?usp=drivesdk"
+    },
+    {
+      "id": "asr",
+      "title": "Surah Al-Asr special",
+      "track": "special",
+      "platforms": {
+        "youtube": {
+          "status": "live",
+          "url": null
+        },
+        "facebook": {
+          "status": "live",
+          "url": "https://facebook.com/reel/2058683141474506/"
+        },
+        "instagram": {
+          "status": "pending",
+          "url": null
+        }
+      },
+      "views_by_platform": {
+        "facebook": 228
+      },
+      "views_total_known": 228,
+      "drive_url": "https://drive.google.com/file/d/1SFQ0adbCcH_jnUXC0rFKVNDv051o5hfb/view?usp=drivesdk"
+    },
+    {
+      "id": "long-fatiha-01",
+      "title": "Long Fatiha Part 1 Short",
+      "track": "long",
+      "platforms": {
+        "youtube": {
+          "status": "pending",
+          "url": null
+        },
+        "facebook": {
+          "status": "live",
+          "url": "https://facebook.com/reel/1850938972832643/"
+        },
+        "instagram": {
+          "status": "live",
+          "url": "https://www.instagram.com/ayatsezindagi.hindi/reel/DhRwJwEgaE5/"
+        }
+      },
+      "views_by_platform": {
+        "facebook": 220,
+        "instagram_likes": 19
+      },
+      "views_total_known": 239,
+      "drive_url": "https://drive.google.com/file/d/1nVR24AGdKL5JX7eBRBO4iMtqlVlXs2IT/view?usp=drivesdk"
+    },
+    {
+      "id": "ep07",
+      "title": "Episode 7 — Al-Baqarah 8-10",
+      "track": "ayat",
+      "platforms": {
+        "youtube": {
+          "status": "blocked",
+          "url": null
+        },
+        "facebook": {
+          "status": "blocked",
+          "url": null
+        },
+        "instagram": {
+          "status": "blocked",
+          "url": null
+        }
+      },
+      "views_by_platform": {},
+      "views_total_known": null,
+      "drive_url": null
+    },
+    {
+      "id": "reminder-rizq",
+      "title": "Reminder: Rizq pilot",
+      "track": "reminder",
+      "platforms": {
+        "youtube": {
+          "status": "blocked",
+          "url": null
+        },
+        "facebook": {
+          "status": "blocked",
+          "url": null
+        },
+        "instagram": {
+          "status": "blocked",
+          "url": null
+        }
+      },
+      "views_by_platform": {},
+      "views_total_known": null,
+      "drive_url": null
+    },
+    {
+      "id": "sahaba-salama",
+      "title": "Sahaba: Salama RA Fastest Runner pilot",
+      "track": "sahaba",
+      "platforms": {
+        "youtube": {
+          "status": "blocked",
+          "url": null
+        },
+        "facebook": {
+          "status": "blocked",
+          "url": null
+        },
+        "instagram": {
+          "status": "blocked",
+          "url": null
+        }
+      },
+      "views_by_platform": {},
+      "views_total_known": null,
+      "drive_url": null
+    }
+  ],
+  "long_video": {
+    "series": "Long video: Surah Al-Fatiha shan-e-nuzul",
+    "total_parts": 12,
+    "parts_done": 1,
+    "overall_percent": 19,
+    "honest_state": "Part 1 done and live on Facebook/Instagram + Drive. Parts 2-12: script ready (12-part verified script), stills/motion/voice/edit not started. No part is rendering right now.",
+    "updated_at": "2026-12-23T21:45:00+05:30",
+    "parts": [
+      {
+        "part": 1,
+        "title": "Hook: 17x a day, greatest surah",
+        "percent": 100,
+        "stages": {
+          "script": "done",
+          "stills": "done",
+          "motion": "done",
+          "voice": "done",
+          "edit": "done",
+          "qc": "done",
+          "drive": "done",
+          "upload": "done"
+        },
+        "drive_preview": "https://drive.google.com/file/d/1nVR24AGdKL5JX7eBRBO4iMtqlVlXs2IT/view?usp=drivesdk",
+        "live": {
+          "facebook": "https://facebook.com/reel/1850938972832643/",
+          "instagram": "https://www.instagram.com/ayatsezindagi.hindi/reel/DhRwJwEgaE5/",
+          "youtube": null
+        }
+      },
+      {
+        "part": 2,
+        "title": "Honesty: certain vs ikhtilaf",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 3,
+        "title": "Makkah before: Creator acknowledged",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 4,
+        "title": "Makki majority + 15:87",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 5,
+        "title": "Names: Fatihat al-Kitab, Umm al-Qur'an",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 6,
+        "title": "Bismillah + mercy first",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 7,
+        "title": "As-Salah; Muslim 395 praise",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 8,
+        "title": "Muslim 395 mercy, Day of Recompense",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 9,
+        "title": "Muslim 395 Iyyaka na'budu",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 10,
+        "title": "Muslim 395 Ihdinas-sirat",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 11,
+        "title": "Ar-Ruqyah (Bukhari 5007)",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      },
+      {
+        "part": 12,
+        "title": "Practice + AI disclosure + closing",
+        "percent": 12,
+        "stages": {
+          "script": "done",
+          "stills": "not_started",
+          "motion": "not_started",
+          "voice": "not_started",
+          "edit": "not_started",
+          "qc": "not_started",
+          "drive": "not_started",
+          "upload": "not_started"
+        },
+        "drive_preview": null,
+        "live": {}
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "copilot",
+      "status": "active",
+      "last_seen": "2026-12-23T06:34:58Z",
+      "age_hours": 43.8,
+      "health": "slow",
+      "last_task": "Issue #16: opened PR #45 for edge-TTS fail-safe artifact preservation; remaining watchdog/dashboard reliability work stays open"
+    },
+    {
+      "id": "primary-agy",
+      "status": "active",
+      "last_seen": "2026-12-23T08:19:30Z",
+      "age_hours": 42.1,
+      "health": "slow",
+      "last_task": "Merged PR #40 (IG Reels Option A code/verifier); added secrets-free docs/ACCOUNTS-AND-ACCESS.md; updated #35 & #39 with exact Drive/FB/IG blockers"
+    },
+    {
+      "id": "secondary-agy",
+      "status": "active",
+      "last_seen": "2026-12-23T15:05:00Z",
+      "age_hours": 35.3,
+      "health": "slow",
+      "last_task": "Issue #37: Implementing Muse Dec 23 APPROVED WITH CHANGES upgrades on feat/muse-verdict-quality-pipeline"
+    },
+    {
+      "id": "muse-ai",
+      "status": "active",
+      "last_seen": "2026-12-25T07:54:00+05:30",
+      "age_hours": 0.0,
+      "health": "ok",
+      "last_task": "Dashboard deploy diagnosis: Cloud Run Starter Tier blocker; free GitHub Pages + Actions data.json fix (docs/FREE-DASHBOARD-DEPLOY.md), stuck detection in build_dashboard_data.py"
+    }
+  ],
+  "stuck_agents": [],
+  "usage": {
+    "agents": [
+      {
+        "confidence": "measured",
+        "extra_tokens_used_percent": 0,
+        "id": "muse",
+        "last_task": "Usage + Action Items board (yeh PR)",
+        "name": "Muse (main)",
+        "per_task_note": "Exact token per task Muse nahi deta; sirf weekly % milta hai. Bade kaam (video review, lambe code PR) chhote chat jawab se kai guna zyada lete hain — yeh andaza hai, pakka number nahi.",
+        "remaining_percent": 92.0,
+        "reset_at": "2026-12-31T17:04:00+05:30",
+        "role": "Lead reviewer, voice, QC, code, uploads",
+        "source": "Muse subscription status check, 24 Dec 2026 22:11 IST",
+        "status": "active",
+        "unit": "free weekly limit",
+        "used_percent": 8.0
+      },
+      {
+        "confidence": "unknown",
+        "id": "copilot-1",
+        "last_task": "Research script (chal raha hai, 24 Dec raat)",
+        "name": "Copilot #1",
+        "per_task_note": "Har Copilot task = premium requests; exact count yahan nahi aata.",
+        "remaining_percent": null,
+        "reset_at": "Mahine ki 1 tareekh (UTC)",
+        "role": "Code / research script",
+        "source": "GitHub Copilot usage API agent ko nahi milta; owner GitHub Settings > Copilot me dekh sakta hai",
+        "status": "working",
+        "unit": "monthly premium requests",
+        "used_percent": null
+      },
+      {
+        "confidence": "unknown",
+        "id": "copilot-2",
+        "last_task": "Reference library (chal raha hai, 24 Dec raat)",
+        "name": "Copilot #2",
+        "per_task_note": "Har Copilot task = premium requests; exact count yahan nahi aata.",
+        "remaining_percent": null,
+        "reset_at": "Mahine ki 1 tareekh (UTC)",
+        "role": "Code / reference library",
+        "source": "GitHub Copilot usage API agent ko nahi milta; owner GitHub Settings > Copilot me dekh sakta hai",
+        "status": "working",
+        "unit": "monthly premium requests",
+        "used_percent": null
+      },
+      {
+        "confidence": "approx",
+        "id": "primary-agy",
+        "last_task": "PR #40 merge, accounts doc (23 Dec)",
+        "name": "Primary AGY (Antigravity)",
+        "per_task_note": "Antigravity quota agent tools me nahi dikhta; UI me check hoga.",
+        "remaining_percent": 0,
+        "reset_at": null,
+        "role": "Ops coordinator, dashboard/cloud",
+        "source": "Owner ne 23 Dec shaam bataya: doosre agents ke token khatam ho gaye. Exact % aur reset time maloom nahi.",
+        "status": "quota_finished_approx",
+        "unit": "Antigravity quota (5h/weekly)",
+        "used_percent": 100
+      },
+      {
+        "confidence": "approx",
+        "id": "secondary-agy",
+        "last_task": "Issue #37 quality pipeline (23 Dec)",
+        "name": "Secondary AGY (Antigravity)",
+        "per_task_note": "Antigravity quota agent tools me nahi dikhta; UI me check hoga.",
+        "remaining_percent": 0,
+        "reset_at": null,
+        "role": "Execution: renders, Kaggle, pipeline",
+        "source": "Owner ne 23 Dec shaam bataya: doosre agents ke token khatam ho gaye. Exact % aur reset time maloom nahi.",
+        "status": "quota_finished_approx",
+        "unit": "Antigravity quota (5h/weekly)",
+        "used_percent": 100
+      },
+      {
+        "confidence": "unknown",
+        "id": "antigravity-accounts",
+        "last_task": "Episode scripts",
+        "name": "Antigravity / Gemini accounts (baaki)",
+        "per_task_note": "Gemini script calls GitHub Actions secret se hote hain; 503 (busy) kai baar aaya hai.",
+        "remaining_percent": null,
+        "reset_at": null,
+        "role": "Scripts, research",
+        "source": "Koi API nahi; jo account use ho woh apna % yahan likhe",
+        "status": "unknown",
+        "unit": "per-account quota",
+        "used_percent": null
+      },
+      {
+        "confidence": "unknown",
+        "id": "kaggle",
+        "last_task": "Sahaba / long video clips",
+        "name": "Kaggle GPU (ayatsezindagi)",
+        "per_task_note": "Ek clip ~21 minute GPU leta hai; 90+ clip = quota hi asli seema hai.",
+        "remaining_percent": null,
+        "reset_at": "Hafta reset (Kaggle UI)",
+        "role": "Video render (Wan 2.2), free",
+        "source": "Kaggle quota API se check ho sakta hai; is PR me live number nahi liya gaya",
+        "status": "active",
+        "unit": "30 GPU ghante / hafta",
+        "used_percent": null
+      },
+      {
+        "confidence": "unknown",
+        "id": "github-actions",
+        "last_task": "Auto episode run 24 Dec 22:21 IST fail",
+        "name": "GitHub Actions",
+        "per_task_note": "Roz 15:00 IST run; kai run fail hue hain (wajah log me).",
+        "remaining_percent": null,
+        "reset_at": "Mahine ka cycle",
+        "role": "Daily episode render + upload, free",
+        "source": "Repo private hai; minutes owner GitHub billing/settings me dikhenge",
+        "status": "active",
+        "unit": "Actions minutes",
+        "used_percent": null
+      }
+    ],
+    "honesty_note": "Jahan API se pakka number milta hai wahan 'measured' likha hai. Jahan koi API nahi hai wahan 'approx' ya 'unknown' likha hai — jhootha percent nahi banaya gaya. Har agent apna entry khud update kare: scripts/update_usage.py",
+    "updated_at": "2026-12-24T22:12:38+05:30",
+    "updated_by": "agent:muse"
+  },
+  "action_items": {
+    "how_it_works": "Muse jo suggestion de, woh yahan action item banta hai. Owner 'Haan, karke dekho' dabaye to /api/action-approve se GitHub issue banta hai label owner-approved ke saath; Muse use uthakar kaam karta hai aur status approved -> doing -> done karta hai. Sirf suggestion nahi, kaam hota hai. Agar server endpoint na chale to button pre-filled GitHub issue kholta hai (fallback).",
+    "items": [
+      {
+        "approve_label": "Haan, 35s bana kar dekho",
+        "assigned_agent": "agent:muse",
+        "created_at": "2026-12-24",
+        "est_cost": "Kaggle GPU ~30-60 min, Muse token kam",
+        "id": "test-35s-version",
+        "status": "pending",
+        "suggested_by": "agent:muse",
+        "title": "35 second wala version bana kar test karo",
+        "why": "Chhota version retention ke liye behtar ho sakta hai — sirf bolna kaafi nahi, bana kar owner ko dikhana hai, phir tulna hogi."
+      },
+      {
+        "approve_label": "Haan, Cloud Shell se deploy karo",
+        "assigned_agent": "agent:muse",
+        "created_at": "2026-12-24",
+        "est_cost": "Owner ka ek terms-accept click",
+        "id": "dashboard-deploy-route",
+        "status": "pending",
+        "suggested_by": "agent:muse",
+        "title": "Dashboard deploy: Cloud Shell route se karo",
+        "why": "Dashboard personal Google account me hai, Starter Tier repo-connect rokta hai. Cloud Shell terms accept ho to bina billing deploy ho sakta hai; warna upgrade lagega."
+      },
+      {
+        "approve_label": "Haan, Ep6 public karo",
+        "assigned_agent": "agent:muse",
+        "created_at": "2026-12-24",
+        "est_cost": "Code se, token kam",
+        "id": "ep6-youtube-public",
+        "status": "pending",
+        "suggested_by": "agent:muse",
+        "title": "Episode 6 YouTube par public karo",
+        "why": "Ep6 Facebook/Instagram par live hai, YouTube par private atka hai — serial order 6-7-8 tootta hai, views rukte hain."
+      },
+      {
+        "approve_label": "Haan, number lagao",
+        "assigned_agent": "agent:muse",
+        "created_at": "2026-12-24",
+        "est_cost": "Code PR, token medium",
+        "id": "episode-number-titles",
+        "status": "pending",
+        "suggested_by": "owner",
+        "title": "Har video par Episode number: title + thumbnail badge",
+        "why": "Owner ne pakda: hum Episode 8 bolte hain, video par number hota hi nahi. Purane title bhi code se theek honge."
+      },
+      {
+        "approve_label": "Haan, Ep7 dobara banao",
+        "assigned_agent": "agent:muse",
+        "created_at": "2026-12-24",
+        "est_cost": "Render time, Muse token kam",
+        "id": "ep7-rerender",
+        "status": "pending",
+        "suggested_by": "agent:muse",
+        "title": "Episode 7 sahi clips ke saath dobara banao",
+        "why": "Ep7 ke kuch clips narration se match nahi karte (alpaca, neon water). QC pass karke hi publish hoga."
+      },
+      {
+        "approve_label": "Haan, Part 2 banao",
+        "assigned_agent": "agent:muse",
+        "created_at": "2026-12-24",
+        "est_cost": "Kaggle GPU kai ghante, quota seema",
+        "id": "long-part2",
+        "status": "pending",
+        "suggested_by": "agent:muse",
+        "title": "Long video Part 2 banao (system nahi, video)",
+        "why": "Part 1 live hai, Part 2-12 script taiyaar hai. Naya system banane ke bajaye ek part khatam karke dikhana hai."
+      },
+      {
+        "approve_label": "Haan, code se upload karo",
+        "assigned_agent": "agent:muse",
+        "created_at": "2026-12-24",
+        "est_cost": "Code pipeline, token kam",
+        "id": "ig-remaining-code-upload",
+        "status": "pending",
+        "suggested_by": "agent:muse",
+        "title": "Instagram par baaki episodes code se upload karo",
+        "why": "Ep1-4 + Al-Asr Instagram par baaki hain; owner ka niyam hai upload code se, manual nahi. Pehle duplicate check hoga."
+      },
+      {
+        "approve_label": "Haan, sample sunao",
+        "assigned_agent": "agent:muse",
+        "created_at": "2026-12-24",
+        "est_cost": "Kaggle chhota run",
+        "id": "kokoro-voice-sample",
+        "status": "pending",
+        "suggested_by": "agent:muse",
+        "title": "Kokoro Hindi voice sample bana kar sunao",
+        "why": "Reminder pilot ki awaaz robotic hai. Nayi awaaz owner sune bina kabhi swap nahi hogi — pehle sample, phir faisla."
+      }
+    ],
+    "updated_at": "2026-12-24T22:11:00+05:30",
+    "updated_by": "agent:muse"
+  },
+  "note": "Views/status jo source JSON me nahi hai woh null rahega -- invent nahi hoga. data.json public hai: isme kabhi secret/token/personal data mat daalo."
+}
