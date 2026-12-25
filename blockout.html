@@ -39,81 +39,32 @@
 <p>Faceless character: maroon cloth wrap, golden eye-glow, sand robe, olive shawl. Drag to orbit, scroll to zoom.
 Reference workflow: assets + kahani → blockout → frame comments → Done reviewing (naya version) → export → Kaggle.</p>
 
-<div class="card" id="sab-approvals" style="margin:14px 0;border:3px solid #c9a227;background:#1a1a12">
-<h2>✅ Sab Pending Approvals — ek jagah, ek hi approval</h2>
-<p><b>Chat me baar-baar approval nahi manga jayega.</b> Neeche saare pending faisle ek saath hain.
-Ya to ek click me <b>“Sab approve”</b> dabayein, ya kisi item par alag se Haan/Na chunein.
-Har faisla is browser me timestamp ke saath save hota hai. Phir <b>Summary copy</b> karke Muse ko bhej dein — bas, wahi final approval hoga.</p>
-<button id="sabApproveAll" class="gold" style="font-size:17px;padding:12px 22px;font-weight:700">✅ Sab approve (10/10 Haan)</button>
-<button id="sabReset" class="secondary">↺ Faisle reset karo</button>
-<p class="status" id="sabStatus"></p>
-<div id="sabItems"></div>
-<h3>📋 Summary (Muse ko bhejne ke liye)</h3>
-<textarea id="sabSummary" readonly style="min-height:150px"></textarea><br>
-<button id="sabCopy" class="gold" style="font-size:16px;padding:10px 20px;font-weight:700">📋 Summary copy karo</button>
-<small>Copy karke chat/WhatsApp me Muse ko paste kar dein. Jab tak summary nahi aati, kuch publish/start nahi hoga.</small>
+<div class="card" id="sab-approvals" style="margin:14px 0;border:3px solid #2d6a4f;background:#101a14">
+<h2>✅ Sab 10 Approvals — APPROVED (25 Dec 2026)</h2>
+<p><b>Owner ne sab 10 approve kar diye.</b> Neeche har item ke saamne execution ki sachhi haalat hai — jo ho gaya wahan DONE, jo chal raha/baki hai wahan saaf likha hai. Chat me dobara approval nahi manga jayega.</p>
+<ol style="line-height:1.9">
+<li>✅ <b>APPROVED</b> — Episode 6 YouTube agle 19:00 IST slot par public. <b>Execution:</b> queue me hai, slot aane par hoga; abhi public nahi kaha gaya.</li>
+<li>✅ <b>APPROVED</b> — Episode 7 v2 publish order me (Ep6 ke baad). <b>Execution:</b> final QC pass taiyaar, Drive archive me hai, Ep6 ke baad slot.</li>
+<li>✅ <b>APPROVED</b> — Episode 8 publish (Ep7 ke baad). <b>Execution:</b> final QC pass taiyaar, Drive archive me hai, serial order me baki.</li>
+<li>✅ <b>APPROVED</b> — Urdu voice samples + Episode 1 Urdu pilot. <b>Execution:</b> kaam shuru karna hai/queue me; sample sunne ke baad hi voice final hogi.</li>
+<li>✅ <b>APPROVED</b> — WhatsApp Channel (Ayat Se Zindagi). <b>Execution:</b> owner ke phone se banna hai (neeche owner-step list me hai).</li>
+<li>✅ <b>APPROVED</b> — Snapchat / Moj anonymous account. <b>Execution:</b> owner OTP/account step baki hai (neeche list me).</li>
+<li>✅ <b>APPROVED</b> — Long Fatiha: mushaf clip + nasheed + scholar review aage badhana. <b>Execution:</b> Part 1 live/archive me, Parts 2-12 aage ka kaam queue me (~19%).</li>
+<li>✅ <b>APPROVED</b> — Sahaba motion clip aate hi pilot aage. <b>Execution:</b> stills/cloth PASS, motion kernel Kaggle queue me, clip abhi NAHI bana — motion QC pass ke baad hi aage.</li>
+<li>✅ <b>APPROVED</b> — FB/IG roz post cadence. <b>Execution:</b> cadence chalana hai; YouTube par 1 Short/24 ghante wala niyam waise hi rahega.</li>
+<li>✅ <b>APPROVED — DONE ✔</b> — Drive archive quality folders. <b>Execution DONE (25 Dec verify):</b> Ayat Se Zindagi / 00-Drive-Archive-Quality me 01-High, 02-Medium (6 folder), 03-Low (9 folder); har video folder me CONTEXT.md hai. High me abhi koi video nahi, sirf README-No-High-Yet — jhootha High nahi banaya.</li>
+</ol>
+<p><small>Kami: publish wale item slot/order ki wajah se abhi live nahi hain — approved hona aur live hona alag baat hai, dono alag likhe hain. Behtar: har live link yahin isi list ke neeche judta jayega.</small></p>
+<h3>🙋 Naye Pending — sirf sach me owner-step wale</h3>
+<ol style="line-height:1.9">
+<li><b>Copilot coding agent enable</b> (GitHub settings, browser) — free/included ho tabhi; paid dikhe to ruk jana. Iske bina Issue #75/#76/#77 par Copilot assign nahi hota. Assign-ready prompt teeno issue par comment me taiyaar hai.</li>
+<li><b>WhatsApp Channel banana</b> — owner ke phone/WhatsApp se hi banta hai.</li>
+<li><b>Snapchat / Moj account</b> — OTP owner ke paas aayega; anonymous Ayat Se Zindagi naam se hi.</li>
+<li><b>Dashboard data workflow activate + SITE_REPO_TOKEN secret</b> (pipeline repo docs/ me template hai) — secret sirf GitHub Actions me, chat/repo me kabhi nahi. Free tier hi rahega, paisa nahi.</li>
+<li><b>Instagram Accounts Center linking confirm</b> (Issue #39) — code upload ke liye; personal account par kabhi post nahi hoga.</li>
+</ol>
+<p><small>Iske alawa koi pending approval nahi hai — baki sab kaam Muse/agents khud karenge, approval dobara nahi manga jayega.</small></p>
 </div>
-<script>
-(function(){
- var ITEMS=[
-  ["ep6-yt","1. Episode 6 YouTube par agle 19:00 IST slot par public karna"],
-  ["ep7-v2","2. Episode 7 v2 publish order me lagana (Ep6 ke baad, 19:00 IST slot)"],
-  ["ep8","3. Episode 8 publish karna (Ep7 ke baad, serial order me)"],
-  ["urdu","4. Urdu voice samples banana + Episode 1 ka Urdu pilot banana"],
-  ["whatsapp","5. WhatsApp Channel banana (Ayat Se Zindagi naam se)"],
-  ["snap-moj","6. Snapchat / Moj account banana (anonymous Ayat Se Zindagi identity se)"],
-  ["fatiha","7. Long Fatiha: mushaf clip + nasheed + scholar review — teeno aage badhana"],
-  ["sahaba","8. Sahaba motion clip aate hi pilot aage badhana (motion QC pass hone par)"],
-  ["fb-ig-cadence","9. FB/IG weekly goal ke liye roz post cadence chalana"],
-  ["drive","10. Drive archive ko quality folders me organize karna"]
- ];
- var KEY="ayat-sab-approvals-v1";
- function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
- function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
- function fmt(ts){try{return new Date(ts).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})+" IST"}catch(e){return ts}}
- function render(){
-  var d=load(),box=document.getElementById("sabItems");box.innerHTML="";
-  var haan=0,na=0;
-  ITEMS.forEach(function(it){
-   var rec=d[it[0]];
-   if(rec&&rec.decision==="haan")haan++; if(rec&&rec.decision==="na")na++;
-   var row=document.createElement("div");
-   row.style.cssText="border:1px solid #555;border-radius:10px;padding:10px;margin:8px 0;background:#141414";
-   var st=rec?(rec.decision==="haan"?"✅ HAAN":"❌ NA")+" — "+fmt(rec.ts):"⏳ faisla baki";
-   row.innerHTML="<b></b><br><small></small><br>";
-   row.querySelector("b").textContent=it[1];
-   row.querySelector("small").textContent=st;
-   var bh=document.createElement("button");bh.textContent="✔ Haan";
-   if(rec&&rec.decision==="haan")bh.className="active";
-   bh.onclick=function(){var x=load();x[it[0]]={decision:"haan",ts:new Date().toISOString()};save(x);render();};
-   var bn=document.createElement("button");bn.textContent="✖ Na";bn.className="secondary";
-   if(rec&&rec.decision==="na")bn.className="active";
-   bn.onclick=function(){var x=load();x[it[0]]={decision:"na",ts:new Date().toISOString()};save(x);render();};
-   row.appendChild(bh);row.appendChild(bn);box.appendChild(row);
-  });
-  document.getElementById("sabStatus").textContent="Faisla ho gaya: "+(haan+na)+"/10 (Haan "+haan+", Na "+na+", baki "+(10-haan-na)+")";
-  var lines=["Ayat Se Zindagi — Sab Approvals summary","Copy time: "+fmt(new Date().toISOString()),""];
-  ITEMS.forEach(function(it){var rec=d[it[0]];
-   lines.push(it[1]+" => "+(rec?(rec.decision==="haan"?"HAAN":"NA")+" ("+fmt(rec.ts)+")":"FAISLA BAKI"));});
-  lines.push("","Total: Haan "+haan+"/10, Na "+na+"/10, Baki "+(10-haan-na)+"/10");
-  document.getElementById("sabSummary").value=lines.join("\n");
- }
- document.getElementById("sabApproveAll").onclick=function(){
-  var d=load(),now=new Date().toISOString();
-  ITEMS.forEach(function(it){d[it[0]]={decision:"haan",ts:now};});
-  save(d);render();
-  document.getElementById("sabStatus").textContent="✅ Sab 10 approve ho gaye — "+fmt(now)+". Ab Summary copy karke Muse ko bhej dein.";
- };
- document.getElementById("sabReset").onclick=function(){save({});render();};
- document.getElementById("sabCopy").onclick=function(){
-  var t=document.getElementById("sabSummary");t.select();t.setSelectionRange(0,99999);
-  function done(){document.getElementById("sabStatus").textContent="📋 Summary copy ho gayi — Muse ko paste karke bhej dein.";}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand("copy");done();});}
-  else{document.execCommand("copy");done();}
- };
- render();
-})();
-</script>
 
 <div class="card" style="margin:14px 0"><h2>📅 Daily Ayat Queue — aaj ka episode</h2>
  <div class="row" style="margin:0">
@@ -135,13 +86,13 @@ Ek chhota amal + dua</textarea></label>
    <label class="check"><input type="checkbox" class="dchk" id="chkTemplate" checked> Blockout template ✔ done — yehi page <a href="#owner-review">👁 dekho</a></label>
    <label class="check"><input type="checkbox" class="dchk" id="chkStills" checked> Stills gate ✔ PASS — 4 stills page par, cloth quality + no face <a href="#owner-review">👁 dekho</a></label>
    <label class="check"><input type="checkbox" class="dchk" id="chkMotion"> Motion gate — Kaggle kernel taiyaar + queued (35%), clip abhi NAHI bana, tez movement abhi prove nahi <a href="#owner-review">👁 dekho</a></label>
-   <label class="check"><input type="checkbox" class="dchk" id="chkOwner"> Owner approval — pending <a href="#owner-review">✔ approve/revise yahan</a></label>
+   <label class="check"><input type="checkbox" class="dchk" id="chkOwner"> Owner approval ✔ APPROVED 25 Dec (sab 10) — execution upar dekho <a href="#owner-review">✔ approve/revise yahan</a></label>
    <b>Publish checklist (anonymous identity only)</b>
    <label class="check"><input type="checkbox" class="dchk" id="chkDrive"> Google Drive episode folder me final</label>
    <label class="check"><input type="checkbox" class="dchk" id="chkYT"> YouTube @AyatSeZindagiHindi (19:00 IST slot)</label>
    <label class="check"><input type="checkbox" class="dchk" id="chkFB"> Facebook Page Ayat Se Zindagi</label>
    <label class="check"><input type="checkbox" class="dchk" id="chkIG"> Instagram @ayatsezindagi.hindi</label>
-   <small>Ep7 re-render + Ep8 final render DONE (QC pass), publish pending — serial order Ep6 → Ep7 → Ep8, aapki approval ke baad. Abhi kuch published nahi hai. (24 Dec raat)</small>
+   <small>Ep7 re-render + Ep8 final render DONE (QC pass), publish approved hai — serial order Ep6 → Ep7 → Ep8 slot par hoga. Abhi live nahi kaha gaya. (25 Dec subah update)</small>
   </div>
  </div>
  <button id="dailyPack" class="gold">⬇ One-click Daily Pack export (JSON)</button>
@@ -152,17 +103,17 @@ Ek chhota amal + dua</textarea></label>
 
 
 <div class="card" id="agent-activity" style="margin:14px 0;border:2px solid #7ab8ff">
-<h2>🤖 Agent Activity — kaun kya kar raha hai</h2>
-<p><small>24 Dec 2026 raat ki haalat. GitHub issues se verify karke likha hai — jo chal nahi raha, wahan saaf "ruka" likha hai, andaza nahi.</small></p>
+<h2>🤖 Agent Activity + Usage — kaun kya kar raha hai (25 Dec 2026 subah verify)</h2>
+<p><small>GitHub/Drive se verify karke likha hai. Usage me measured / approximate / unknown saaf likha hai — jhootha percent kabhi nahi.</small></p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">
-<tr style="text-align:left;border-bottom:2px solid #555"><th style="padding:8px">Agent</th><th style="padding:8px">Status</th><th style="padding:8px">Abhi ka kaam / haalat</th><th style="padding:8px">Last activity</th><th style="padding:8px">Agla step</th></tr>
-<tr style="border-bottom:1px solid #444"><td style="padding:8px"><b>Muse</b> (Lead, ab sab kaam khud)</td><td style="padding:8px"><span style="background:#2d6a4f;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">▶ chal raha</span></td><td style="padding:8px">Sahaba stills gate PASS done (24 Dec raat), Ep7 re-render + Ep8 final done, page/progress update done, Ep6 diagnosis done. Motion test: Kaggle private GPU kernel ayatsezindagi/ayat-sahaba-motion-test-v1 v1 taiyaar + queued hai — 16:00 IST se 44+ min queued, running nahi hua (free GPU queue/quota wait likely, exact cause API se unverified). Clip abhi NAHI bana, koi fake motion nahi.</td><td style="padding:8px">24 Dec 2026 (aaj, raat)</td><td style="padding:8px">Queue complete hote hi clip download + frame QC (legs/dust/cloth/zero face) → page par clip → aapki approval → Ep6→Ep7→Ep8 order</td></tr>
-<tr style="border-bottom:1px solid #444"><td style="padding:8px"><b>Copilot-aj2010</b> (Issue #75)</td><td style="padding:8px"><span style="background:#8a6d00;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">⏸ ruka — assign nahi hua</span></td><td style="padding:8px">Kaam: research-loop script (Gemini views/monetization research, weekly). <b>Abhi chal nahi raha:</b> issue open hai, assignee koi nahi, comments 0. Copilot coding agent assign try hua tha, GitHub ne reject kiya (repo par enabled/assignable nahi hai). Ye ready-to-assign spec hai.</td><td style="padding:8px">24 Dec 2026, 21:33 IST (issue bana; uske baad koi activity nahi)</td><td style="padding:8px">Copilot coding agent enable ho (free/included ho tabhi; paid ho to pehle aapki approval) → phir assign</td></tr>
-<tr style="border-bottom:1px solid #444"><td style="padding:8px"><b>Copilot-ayatsezindagiAj</b> (Issue #76)</td><td style="padding:8px"><span style="background:#8a6d00;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">⏸ ruka — assign nahi hua</span></td><td style="padding:8px">Kaam: reference library data file + page section code. <b>Abhi chal nahi raha:</b> issue open hai, assignee koi nahi, comments 0. Copilot assign GitHub ne reject kiya tha. Ye ready-to-assign spec hai.</td><td style="padding:8px">24 Dec 2026, 21:33 IST (issue bana; uske baad koi activity nahi)</td><td style="padding:8px">Copilot coding agent enable ho (free/included ho tabhi; paid ho to pehle aapki approval) → phir assign</td></tr>
-<tr style="border-bottom:1px solid #444"><td style="padding:8px"><b>Primary AGY</b></td><td style="padding:8px"><span style="background:#7a2e2e;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">⏸ ruka-token</span></td><td style="padding:8px">Token khatam, ~1 hafta paused. Koi kaam assigned nahi hai.</td><td style="padding:8px">24 Dec 2026 ko ruka hua confirm (Muse takeover)</td><td style="padding:8px">Token wapas aane par (~1 hafta) kaam milega</td></tr>
-<tr><td style="padding:8px"><b>Secondary AGY</b></td><td style="padding:8px"><span style="background:#7a2e2e;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">⏸ ruka-token</span></td><td style="padding:8px">Token khatam, ~1 hafta paused. Koi kaam assigned nahi hai. Cloth stills isiliye atke the — Muse ne khud unstick kiya (stills PASS ho gaye).</td><td style="padding:8px">24 Dec 2026 ko ruka hua confirm (Muse takeover)</td><td style="padding:8px">Token wapas aane par (~1 hafta) kaam milega</td></tr>
+<tr style="text-align:left;border-bottom:2px solid #555"><th style="padding:8px">Agent</th><th style="padding:8px">Status</th><th style="padding:8px">Abhi ka kaam / haalat</th><th style="padding:8px">Usage (label ke saath)</th><th style="padding:8px">Agla step</th></tr>
+<tr style="border-bottom:1px solid #444"><td style="padding:8px"><b>Muse</b> (Lead, ab sab kaam khud)</td><td style="padding:8px"><span style="background:#2d6a4f;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">▶ chal raha</span></td><td style="padding:8px">25 Dec subah: Drive archive verify DONE, Copilot issue/PR review + kami comments DONE, ye page update. Ep6→Ep7→Ep8 publish queue, Sahaba motion QC baki.</td><td style="padding:8px"><b>Measured</b> (24 Dec 22:11 check): weekly 8% use / 92% bacha, reset 31 Dec 17:04 IST. Uske baad ka extra use <b>unknown</b> (dobara measure nahi hua).</td><td style="padding:8px">Publish slots, motion clip QC, Urdu sample</td></tr>
+<tr style="border-bottom:1px solid #444"><td style="padding:8px"><b>Copilot-aj2010</b> (Issue #75 research loop)</td><td style="padding:8px"><span style="background:#8a6d00;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">⏸ session shuru nahi</span></td><td style="padding:8px">25 Dec verify: issue open, assignee nahi, PR nahi. Assign-ready exact prompt issue par comment me de diya hai. Purane Copilot-branch PR #66/#64 review hue — stale base, merge nahi, kami comment de diya.</td><td style="padding:8px"><b>Unknown</b> — session chala hi nahi, koi measured number nahi hai.</td><td style="padding:8px">Owner browser se Copilot coding agent enable kare (free ho tabhi) → assign</td></tr>
+<tr style="border-bottom:1px solid #444"><td style="padding:8px"><b>Copilot-ayatsezindagiAj</b> (Issue #76 reference library)</td><td style="padding:8px"><span style="background:#8a6d00;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">⏸ session shuru nahi</span></td><td style="padding:8px">25 Dec verify: issue open, assignee nahi, PR nahi, reference-library.json abhi nahi bana. Assign-ready prompt comment me hai. Issue #77 (progress tracker JSON) ka bhi exact prompt taiyaar hai.</td><td style="padding:8px"><b>Unknown</b> — session chala hi nahi.</td><td style="padding:8px">Copilot enable → assign #76 + #77</td></tr>
+<tr style="border-bottom:1px solid #444"><td style="padding:8px"><b>Primary AGY</b></td><td style="padding:8px"><span style="background:#7a2e2e;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">⏸ ruka — token khatam</span></td><td style="padding:8px">Token exhausted (24 Dec confirm), ~1 hafta paused. Koi kaam atka nahi rakha — Muse ne le liya hai.</td><td style="padding:8px"><b>Approximate:</b> token khatam bataya gaya; exact percent <b>unknown</b>.</td><td style="padding:8px">Token wapas aane par kaam milega</td></tr>
+<tr><td style="padding:8px"><b>Secondary AGY</b></td><td style="padding:8px"><span style="background:#7a2e2e;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700">⏸ ruka — token khatam</span></td><td style="padding:8px">Token exhausted (24 Dec confirm), ~1 hafta paused. PR #60 (storyboard bridge) review hua — stale, fresh rebase+test ke baad hi merge.</td><td style="padding:8px"><b>Approximate:</b> token khatam; exact percent <b>unknown</b>.</td><td style="padding:8px">Token wapas aane par kaam milega</td></tr>
 </table></div>
-<small>Issues: <a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/75">#75</a> · <a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/76">#76</a> · <a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/67">#67 page</a> · <a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/37">#37 Sahaba</a>. Kuch publish nahi hua hai.</small>
+<small>Issues: <a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/75">#75</a> · <a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/76">#76</a> · <a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/77">#77</a> · PR review: #66, #64, #60 (kami comment ke saath, merge nahi — stale base). Kami: Copilot dono session abhi shuru nahi hue, isiliye unka kaam aage nahi badha. Behtar: enable hote hi assign-ready prompt se turant shuru hoga.</small>
 </div>
 
 <div class="card" id="progress-tracker" style="margin:14px 0;border:2px solid #2e7d32">
