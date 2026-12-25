@@ -16,7 +16,7 @@ main{max-width:760px;margin:auto;padding:8px 16px 60px}
 section{display:none}section.on{display:block}
 h2{font-size:27px;margin:22px 0 10px;padding:10px 14px;border-radius:14px}
 .aaj{background:#7c2d12}.done{background:#14532d}.doing{background:#1e3a5f}
-.stuck{background:#713f12}.need{background:#7f1d1d}.vid{background:#4a044e}.scr{background:#134e4a}
+.stuck{background:#713f12}.need{background:#7f1d1d}.vid{background:#4a044e}.scr{background:#134e4a}.code{background:#1e40af}
 .card{background:#1f1f1f;border:1px solid #444;border-radius:16px;padding:16px;margin:12px 0}
 .card b{font-size:22px}.small{color:#ccc;font-size:17px}.when{color:#facc15;font-size:16px;font-weight:700}
 a.btn{display:inline-block;margin:8px 8px 0 0;background:#facc15;color:#000;font-weight:700;
@@ -35,11 +35,16 @@ text-decoration:none;padding:12px 18px;border-radius:999px;font-size:19px}
 <button class="tab" data-t="need">🙋 आपका फ़ैसला</button>
 <button class="tab" data-t="vid">▶ Videos</button>
 <button class="tab" data-t="scr">📖 Scripts और Voice</button>
+<button class="tab" data-t="code">💻 Code</button>
 </div></nav>
 <main>
 
 <section id="aaj" class="on">
 <h2 class="aaj">🆕 आज का नया — 25 दिसंबर 2026</h2>
+<div class="card"><span class="when">आज रात — सबसे नया</span><br>
+<b>💻 सारा code अब इसी page के Code tab में</b><br>
+<span class="small">ऊपर 💻 Code tab दबाएँ — Bible, automation, लंबी Fatiha, episodes, Sahaba character, Kaggle और upload code, सबके सीधे GitHub links एक ही जगह।</span><br>
+<a class="btn" href="#code" onclick="show('code');history.replaceState(null,'','#code');return false;">💻 Code tab खोलें</a></div>
 <div class="card"><span class="when">आज रात 9:10 बजे — सबसे नया</span><br>
 <b>⚡ Colab parallel plan तैयार — 4 accounts, 4 काम एक साथ</b><br>
 <span class="small">aj2015adil पर 30 second का clip चल रहा है। aj2010adil पर लंबी Fatiha के hero shots, aj2013adil पर Episode 7–8 के 13 fix clips, ayatsezindagi@gmail.com पर Urdu Episode 1 के 12 clips — सब parallel, कोई किसी का इंतज़ार नहीं। Copilot के token ख़त्म हैं, अब उनको काम नहीं मिलेगा।</span><br>
@@ -172,6 +177,66 @@ text-decoration:none;padding:12px 18px;border-radius:999px;font-size:19px}
 <span class="small">सूरह अल-बक़रा 2:14 से 2:25, verified मतलब के साथ तैयार हैं। Voice आपके देखने के बाद record होगी।</span></div>
 <div class="card"><b>Automation guide</b><br>
 <a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/automation">📖 Guide पढ़ें</a></div>
+</section>
+
+<section id="code">
+<h2 class="code">💻 Code — सारा code एक जगह</h2>
+<p class="small">हर button सीधे GitHub पर वही folder/file खोलेगा। ढूँढना नहीं पड़ेगा — जो देखना हो, वही button दबाएँ।</p>
+
+<div class="card"><b>📖 Project Bible</b><br>
+<span class="small">Character, जगहें, रंग, camera के नियम — हर video इसी से बनता है।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/bible/README.md">📖 Bible खोलें</a></div>
+
+<div class="card"><b>⚙️ Automation — काम automatic कैसे चलता है</b><br>
+<span class="small">नया episode बनाने का तरीका, Colab parallel plan और खाली template।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/automation">⚙️ Automation folder</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/automation/COLAB-PARALLEL.md">⚡ Colab parallel plan</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/automation/COLAB-AUTOMATION.md">☁️ Colab automation</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/automation/episode-template">🧩 Episode template</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/automation/scripts">🛠 Automation scripts</a></div>
+
+<div class="card"><b>🎬 लंबी Fatiha — शान-ए-नुज़ूल video</b><br>
+<span class="small">Script, storyboard, shot list, QC और final — सब इसी folder में। Video पहले QC में, आपके approval के बाद final में।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool">🎬 पूरा folder</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool/script">📝 Script</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool/storyboard">🎞 Storyboard</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool/shot-list">🎥 Shot list</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool/qc">🔍 QC folder</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool/final-production">✅ Final production</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool/testing">🧪 Testing</a></div>
+
+<div class="card"><b>📺 Episodes की scripts</b><br>
+<span class="small">हर episode का अपना folder — script, storyboard और जाँच उसी में।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/episodes">📺 सारे episodes</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/episodes/episode-09">Episode 9</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/episodes/episode-10">Episode 10</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/episodes/episode-11">Episode 11</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/episodes/episode-12">Episode 12</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/episodes/episode-13">Episode 13</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/episodes/episode-14">Episode 14</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/episodes/episode-15">Episode 15</a></div>
+
+<div class="card"><b>🦁 Sahaba character</b><br>
+<span class="small">आपका approved faceless hero — रूप, कपड़े और character sheet।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/sahaba/character">🦁 Character खोलें</a></div>
+
+<div class="card"><b>☁️ Kaggle scripts — बाद वाला भारी काम</b><br>
+<span class="small">Video clips और training के Kaggle वाले code। Urgent काम Colab पर होता है, यह बाद वाले काम के लिए है।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/kaggle">☁️ Kaggle folder</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/kaggle/wan22_short_generator.py">🎞 Wan video code</a></div>
+
+<div class="card"><b>⬆️ Upload और publish का code</b><br>
+<span class="small">Upload हमेशा code से होता है, हाथ से online नहीं। Publish सिर्फ़ आपके approval के बाद।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/scripts">🛠 सारे scripts</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/scripts/upload_episode.py">⬆️ Upload code</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/scripts/upload_from_drive.py">⬆️ Drive से upload</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/scripts/publish_approved.py">✅ Approval के बाद publish</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/scripts/make_metadata.py">🏷 Title/thumbnail code</a>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/scripts/frame_qc.py">🔍 Frame-by-frame QC code</a></div>
+
+<div class="card"><b>🗂 पूरा code एक साथ</b><br>
+<span class="small">पूरी pipeline का GitHub घर — सब कुछ यहीं है।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline">🗂 पूरा repo खोलें</a></div>
 </section>
 
 <p class="small" style="margin-top:36px">नियम: बिना आपके approval के कोई video publish नहीं होता। हर video पहले QC में जाता है, आप देखते हैं, फिर final होता है।</p>
