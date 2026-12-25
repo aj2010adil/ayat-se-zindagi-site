@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayat Se Zindagi — Dashboard (free, GitHub Pages)</title>
+<style>
+:root{--bg:#031c24;--card:#062a36;--gold:#ffd76e;--text:#eef4f6;--muted:#b2c5cb;--border:rgba(255,215,110,.22);--red:#ff7b72;--amber:#ffb86b;--green:#7ee2a8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text);padding:20px}
+.wrap{max-width:980px;margin:auto}h1{color:var(--gold);font-size:24px;margin-bottom:4px}h2{font-size:18px;margin-top:30px;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.big{font-size:26px;font-weight:700}.muted{color:var(--muted);font-size:13px}
+.badge{padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--border);white-space:nowrap}
+.ok,.live{color:var(--green)}.slow,.stale,.scheduled,.pending{color:var(--amber)}.stuck,.blocked{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+a{color:var(--gold)}progress{width:100%;height:14px}
+.btn{display:inline-block;background:var(--gold);color:#231a00;font-weight:700;padding:8px 14px;border-radius:99px;text-decoration:none;margin-top:8px}
+.bar{height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar>i{display:block;height:100%;background:var(--gold)}
+.scroll{overflow-x:auto}
+</style></head><body><div class="wrap">
+<h1>Ayat Se Zindagi — Dashboard</h1>
+<p class="muted">Free static page (GitHub Pages, ₹0 — Cloud Run wala rasta band, billing nahi).
+Data <code>data.json</code> se aata hai. <a href="blockout.html">Blockout / Owner Review page →</a></p>
+<div id="meta" class="card">Data load ho raha hai…</div>
+<div id="summary" class="grid"></div>
+
+<h2>✅ Action items — “Haan” dabao, kaam shuru</h2>
+<p class="muted">Button pre-filled GitHub issue kholta hai (pipeline repo). Issue submit karte hi woh
+owner-approved kaam ban jata hai — Muse use uthakar karega. Sirf suggestion nahi.</p>
+<div id="actions"></div>
+
+<h2>📊 Usage / quota (agent-wise)</h2>
+<div id="usage"></div>
+
+<h2>🎬 Episodes / videos — platform status aur views</h2>
+<div id="videos" class="card scroll"></div>
+<div id="queue" class="card"></div>
+
+<h2>📚 Long video progress</h2>
+<div id="long" class="card"></div>
+
+<h2>🤖 Agent status (stuck detection: 12h+ slow, 48h+ stuck)</h2>
+<div id="agents"></div>
+
+<script>
+const esc=s=>String(s??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=v=>(v===null||v===undefined)?"unknown":esc(v)+"%";
+fetch("data.json?t="+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ const ist=t=>{try{return new Date(t).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})}catch(e){return t}};
+ document.getElementById("meta").innerHTML=
+  `Data bana (generated_at): <b>${esc(ist(d.generated_at))} IST</b> <span class="muted">(${esc(d.generated_at)})</span><br>`+
+  `Board update: <b>${esc(ist(d.board_updated_at))} IST</b> (${esc(d.board_age_hours)} ghante purana) `+
+  `<span class="badge ${esc(d.board_health)}">${esc(d.board_health)}</span>`+
+  (d.board_notes?`<div class="muted" style="margin-top:6px">${esc(d.board_notes)}</div>`:"")+
+  (d.stuck_agents?.length?`<br><span class="stuck">⚠ Stuck agent (48h+ khamosh): ${esc(d.stuck_agents.join(", "))}</span>`:
+   `<br><span class="ok">Koi agent 48h+ stuck nahi hai.</span>`);
+ const vids=d.videos||[], live=vids.filter(v=>Object.values(v.platforms||{}).some(p=>p.status==="live")).length;
+ const views=vids.reduce((a,v)=>a+(v.views_total_known||0),0);
+ const pend=(d.action_items?.items||[]).filter(i=>i.status==="pending").length;
+ document.getElementById("summary").innerHTML=
+  [["Videos board par",vids.length],["Kam se kam ek platform live",live],
+   ["Known views (jod)",views],["Pending action items",pend]]
+   .map(([k,v])=>`<div class="card"><div class="big">${esc(v)}</div><div class="muted">${esc(k)}</div></div>`).join("");
+ // Action items with approve buttons
+ document.getElementById("actions").innerHTML=(d.action_items?.items||[]).map(i=>
+  `<div class="card"><b>${esc(i.title)}</b> <span class="badge ${esc(i.status)}">${esc(i.status)}</span>
+   <div class="muted">${esc(i.why)}</div>
+   <div class="muted">Cost: ${esc(i.est_cost)} · Assigned: ${esc(i.assigned_agent)} · ${esc(i.created_at)}</div>
+   ${i.status==="pending"&&i.approve_url?`<a class="btn" href="${esc(i.approve_url)}" target="_blank" rel="noopener">✅ ${esc(i.approve_label||"Haan, karke dekho")}</a>`:""}
+  </div>`).join("")||"Action item data nahi hai.";
+ // Usage
+ const U=d.usage||{};
+ document.getElementById("usage").innerHTML=
+  (U.updated_at?`<p class="muted">Usage update: ${esc(ist(U.updated_at))} IST · ${esc(U.honesty_note||"")}</p>`:"")+
+  (U.agents||[]).map(a=>`<div class="card"><b>${esc(a.name||a.id)}</b>
+   <span class="badge">${esc(a.confidence)}</span> <span class="badge">${esc(a.status)}</span>
+   <div>Used: <b>${pct(a.used_percent)}</b> · Remaining: <b>${pct(a.remaining_percent)}</b>
+   <span class="muted">(${esc(a.unit)}${a.reset_at?", reset: "+esc(a.reset_at):""})</span></div>
+   ${a.used_percent!=null?`<div class="bar"><i style="width:${Math.min(100,Math.max(0,Number(a.used_percent)))}%"></i></div>`:""}
+   <div class="muted">${esc(a.role)} · Last: ${esc(a.last_task)}</div>
+   <div class="muted">Source: ${esc(a.source)}</div></div>`).join("")||"Usage data nahi hai.";
+ // Videos
+ document.getElementById("videos").innerHTML="<table><tr><th>Episode / Video</th><th>YouTube</th><th>Facebook</th><th>Instagram</th><th>Views (known)</th><th>Drive</th></tr>"+
+  vids.map(v=>`<tr><td><b>${esc(v.title)}</b><div class="muted">${esc(v.id)} · ${esc(v.track)}</div></td>`+
+   ["youtube","facebook","instagram"].map(p=>{const x=v.platforms?.[p]||{};
+     const lbl=`<span class="${esc(x.status)}">${esc(x.status||"—")}</span>`;
+     return `<td>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${lbl} ↗</a>`:lbl}</td>`}).join("")+
+   `<td><b>${esc(v.views_total_known)}</b><div class="muted">${esc(Object.entries(v.views_by_platform||{}).map(([k,x])=>k+": "+x).join(" · "))}</div></td>`+
+   `<td>${v.drive_url?`<a href="${esc(v.drive_url)}" target="_blank" rel="noopener">Drive ↗</a>`:"—"}</td></tr>`).join("")+"</table>"+
+  `<p class="muted">Views jo source me nahi, woh “—” hai, invent nahi kiya. Status board JSON jaisa hai waisa dikhaya hai.</p>`;
+ document.getElementById("queue").innerHTML="<b>Aage ki queue</b>"+
+  (d.topics_queue||[]).map(q=>`<div>${esc(q.order)}. ${esc(q.title)} — <span class="muted">${esc(q.status)} · ${esc(q.cadence)}</span></div>`).join("")+
+  (d.upload_gates?.length?`<div class="muted" style="margin-top:8px">Upload gates: ${esc(d.upload_gates.join(" · "))}</div>`:"");
+ // Long video
+ const L=d.long_video||{};
+ document.getElementById("long").innerHTML=`<b>${esc(L.series)}</b> — ${esc(L.parts_done)}/${esc(L.total_parts)} parts, <b>${esc(L.overall_percent)}%</b>
+  <progress max="100" value="${Number(L.overall_percent)||0}"></progress>
+  <div class="muted">${esc(L.honest_state)} (update: ${esc(ist(L.updated_at))} IST)</div>`+
+  (L.parts||[]).map(p=>`<div>Part ${esc(p.part)}: ${esc(p.title)} — ${esc(p.percent)}%
+    ${p.live?`· <a href="${esc(typeof p.live==="string"?p.live:(p.live.url||"#"))}">live ↗</a>`:""}
+    ${p.drive_preview?`· <a href="${esc(p.drive_preview)}">Drive ↗</a>`:""}</div>`).join("");
+ // Agents
+ document.getElementById("agents").innerHTML=(d.agents||[]).map(a=>
+  `<div class="card"><b>${esc(a.id)}</b> <span class="badge ${esc(a.health)}">${esc(a.health)}</span>
+   <span class="badge">${esc(a.status)}</span>
+   <span class="muted">last seen ${esc(ist(a.last_seen))} IST (${esc(a.age_hours)}h pehle)</span>
+   <div class="muted">${esc(a.last_task)}</div></div>`).join("")||"Agent data nahi hai.";
+}).catch(e=>{document.getElementById("meta").innerHTML=
+ `<span class="stuck">data.json load nahi hua (${esc(e.message)}).</span> Page refresh karo; phir bhi na aaye to Muse ko bolo.`});
+</script></div></body></html>

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T02:25:35.555324+00:00",
+  "generated_at": "2026-12-25T04:52:33.630746+00:00",
   "source": "github_actions_or_manual: scripts/build_dashboard_data.py",
   "dashboard": {
     "mode": "free_static_github_pages",
@@ -7,8 +7,8 @@
     "blockout": "https://aj2010adil.github.io/ayat-se-zindagi-site/blockout.html",
     "cloud_run": "retired_from_critical_path (Starter Tier, Artifact Registry billing risk declined; see docs/FREE-DASHBOARD-DEPLOY.md)"
   },
-  "board_updated_at": "2026-12-23T21:35:00+05:30",
-  "board_age_hours": 34.3,
+  "board_updated_at": "2026-12-25T03:43:36+00:00",
+  "board_age_hours": 1.1,
   "board_health": "ok",
   "identity": {
     "youtube": "@AyatSeZindagiHindi",
@@ -146,7 +146,7 @@
       "track": "ayat",
       "platforms": {
         "youtube": {
-          "status": "private",
+          "status": "live",
           "url": "https://youtube.com/shorts/gMaUr-40HUY"
         },
         "facebook": {
@@ -220,21 +220,21 @@
       "track": "ayat",
       "platforms": {
         "youtube": {
-          "status": "blocked",
-          "url": null
+          "status": "scheduled",
+          "url": "https://youtube.com/shorts/QUlBQ4ywn5k"
         },
         "facebook": {
-          "status": "blocked",
-          "url": null
+          "status": "scheduled",
+          "url": "/reel/4677775015809715/"
         },
         "instagram": {
-          "status": "blocked",
+          "status": "pending",
           "url": null
         }
       },
       "views_by_platform": {},
       "views_total_known": null,
-      "drive_url": null
+      "drive_url": "https://drive.google.com/file/d/16nCey-WmjvLpsQPUD7l4a3X94eAlTQf_/view?usp=drivesdk"
     },
     {
       "id": "reminder-rizq",
@@ -279,6 +279,72 @@
       "views_by_platform": {},
       "views_total_known": null,
       "drive_url": null
+    },
+    {
+      "id": "ep08",
+      "title": "Episode 8 — Al-Baqarah 11-13",
+      "track": "ayat",
+      "platforms": {
+        "youtube": {
+          "status": "scheduled",
+          "url": "https://youtube.com/shorts/Yk8x7cnd6DM"
+        },
+        "facebook": {
+          "status": "live",
+          "url": "https://facebook.com/reel/2160570574564962/"
+        },
+        "instagram": {
+          "status": "pending",
+          "url": null
+        }
+      },
+      "views_by_platform": {},
+      "views_total_known": null,
+      "drive_url": "https://drive.google.com/file/d/1ouKG4OmHKpqA9dNakeLJoI5FxcatKy0l/view?usp=drivesdk"
+    },
+    {
+      "id": "urdu-ep01-nuzool",
+      "title": "Urdu Ep1 Nuzool ka Zamana — Al-Fatiha 1",
+      "track": "urdu-nuzool",
+      "platforms": {
+        "youtube": {
+          "status": "live",
+          "url": "https://youtube.com/shorts/R4UngShkLQY"
+        },
+        "facebook": {
+          "status": "live",
+          "url": "https://facebook.com/reel/948967904876249/"
+        },
+        "instagram": {
+          "status": "pending",
+          "url": null
+        }
+      },
+      "views_by_platform": {},
+      "views_total_known": null,
+      "drive_url": "https://drive.google.com/file/d/1i8qug4oH7TRvtD8i4863bL30RoummPza/view"
+    },
+    {
+      "id": "urdu-ep01-aaj",
+      "title": "Urdu Ep1 Aaj ki Zindagi — Al-Fatiha 1",
+      "track": "urdu-aaj",
+      "platforms": {
+        "youtube": {
+          "status": "live",
+          "url": "https://youtube.com/shorts/x8yt_R7ALaU"
+        },
+        "facebook": {
+          "status": "live",
+          "url": "https://facebook.com/reel/1870864600724466/"
+        },
+        "instagram": {
+          "status": "pending",
+          "url": null
+        }
+      },
+      "views_by_platform": {},
+      "views_total_known": null,
+      "drive_url": "https://drive.google.com/file/d/1ymDjy91KaRrwPJ9qTYUF-puRIg19kOcw/view"
     }
   ],
   "long_video": {
@@ -504,7 +570,7 @@
       "id": "copilot",
       "status": "active",
       "last_seen": "2026-12-23T06:34:58Z",
-      "age_hours": 43.8,
+      "age_hours": 46.3,
       "health": "slow",
       "last_task": "Issue #16: opened PR #45 for edge-TTS fail-safe artifact preservation; remaining watchdog/dashboard reliability work stays open"
     },
@@ -512,7 +578,7 @@
       "id": "primary-agy",
       "status": "active",
       "last_seen": "2026-12-23T08:19:30Z",
-      "age_hours": 42.1,
+      "age_hours": 44.6,
       "health": "slow",
       "last_task": "Merged PR #40 (IG Reels Option A code/verifier); added secrets-free docs/ACCOUNTS-AND-ACCESS.md; updated #35 & #39 with exact Drive/FB/IG blockers"
     },
@@ -520,15 +586,15 @@
       "id": "secondary-agy",
       "status": "active",
       "last_seen": "2026-12-23T15:05:00Z",
-      "age_hours": 35.3,
+      "age_hours": 37.8,
       "health": "slow",
-      "last_task": "Issue #37: Implementing Muse Dec 23 APPROVED WITH CHANGES upgrades on feat/muse-verdict-quality-pipeline"
+      "last_task": "Issue #37: Implementing Muse Dec 23 APPROVED WITH CHANGES upgrades (24fps no-minterpolate + grade/grain + speed-ramp/shake, SFX sidechain -14 LUFS mixer, 3-var stills + tactile cloth + IP-Adapter 0.6/ControlNet hooks, typeset citation pill, 16:9->9:16 teaser tool, Kokoro/Piper Kaggle fallback) on feat/muse-verdict-quality-pipeline"
     },
     {
       "id": "muse-ai",
       "status": "active",
       "last_seen": "2026-12-25T07:54:00+05:30",
-      "age_hours": 0.0,
+      "age_hours": 2.5,
       "health": "ok",
       "last_task": "Dashboard deploy diagnosis: Cloud Run Starter Tier blocker; free GitHub Pages + Actions data.json fix (docs/FREE-DASHBOARD-DEPLOY.md), stuck detection in build_dashboard_data.py"
     }
@@ -666,7 +732,8 @@
         "status": "pending",
         "suggested_by": "agent:muse",
         "title": "35 second wala version bana kar test karo",
-        "why": "Chhota version retention ke liye behtar ho sakta hai — sirf bolna kaafi nahi, bana kar owner ko dikhana hai, phir tulna hogi."
+        "why": "Chhota version retention ke liye behtar ho sakta hai — sirf bolna kaafi nahi, bana kar owner ko dikhana hai, phir tulna hogi.",
+        "approve_url": "https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/new?title=%5Bowner-approved%5D%2035%20second%20wala%20version%20bana%20kar%20test%20karo&body=Owner%20ne%20dashboard%20se%20approve%20kiya.%0A%0AAction%20item%3A%20test-35s-version%0AWhy%3A%20Chhota%20version%20retention%20ke%20liye%20behtar%20ho%20sakta%20hai%20%E2%80%94%20sirf%20bolna%20kaafi%20nahi%2C%20bana%20kar%20owner%20ko%20dikhana%20hai%2C%20phir%20tulna%20hogi.%0AEst%20cost%3A%20Kaggle%20GPU%20~30-60%20min%2C%20Muse%20token%20kam%0AAssigned%3A%20agent%3Amuse%0A%0AMuse%3A%20is%20issue%20ko%20uthakar%20kaam%20karo%2C%20status%20hub/action-items.json%20me%20update%20karo.&labels=owner-approved"
       },
       {
         "approve_label": "Haan, Cloud Shell se deploy karo",
@@ -677,7 +744,8 @@
         "status": "pending",
         "suggested_by": "agent:muse",
         "title": "Dashboard deploy: Cloud Shell route se karo",
-        "why": "Dashboard personal Google account me hai, Starter Tier repo-connect rokta hai. Cloud Shell terms accept ho to bina billing deploy ho sakta hai; warna upgrade lagega."
+        "why": "Dashboard personal Google account me hai, Starter Tier repo-connect rokta hai. Cloud Shell terms accept ho to bina billing deploy ho sakta hai; warna upgrade lagega.",
+        "approve_url": "https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/new?title=%5Bowner-approved%5D%20Dashboard%20deploy%3A%20Cloud%20Shell%20route%20se%20karo&body=Owner%20ne%20dashboard%20se%20approve%20kiya.%0A%0AAction%20item%3A%20dashboard-deploy-route%0AWhy%3A%20Dashboard%20personal%20Google%20account%20me%20hai%2C%20Starter%20Tier%20repo-connect%20rokta%20hai.%20Cloud%20Shell%20terms%20accept%20ho%20to%20bina%20billing%20deploy%20ho%20sakta%20hai%3B%20warna%20upgrade%20lagega.%0AEst%20cost%3A%20Owner%20ka%20ek%20terms-accept%20click%0AAssigned%3A%20agent%3Amuse%0A%0AMuse%3A%20is%20issue%20ko%20uthakar%20kaam%20karo%2C%20status%20hub/action-items.json%20me%20update%20karo.&labels=owner-approved"
       },
       {
         "approve_label": "Haan, Ep6 public karo",
@@ -688,7 +756,8 @@
         "status": "pending",
         "suggested_by": "agent:muse",
         "title": "Episode 6 YouTube par public karo",
-        "why": "Ep6 Facebook/Instagram par live hai, YouTube par private atka hai — serial order 6-7-8 tootta hai, views rukte hain."
+        "why": "Ep6 Facebook/Instagram par live hai, YouTube par private atka hai — serial order 6-7-8 tootta hai, views rukte hain.",
+        "approve_url": "https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/new?title=%5Bowner-approved%5D%20Episode%206%20YouTube%20par%20public%20karo&body=Owner%20ne%20dashboard%20se%20approve%20kiya.%0A%0AAction%20item%3A%20ep6-youtube-public%0AWhy%3A%20Ep6%20Facebook/Instagram%20par%20live%20hai%2C%20YouTube%20par%20private%20atka%20hai%20%E2%80%94%20serial%20order%206-7-8%20tootta%20hai%2C%20views%20rukte%20hain.%0AEst%20cost%3A%20Code%20se%2C%20token%20kam%0AAssigned%3A%20agent%3Amuse%0A%0AMuse%3A%20is%20issue%20ko%20uthakar%20kaam%20karo%2C%20status%20hub/action-items.json%20me%20update%20karo.&labels=owner-approved"
       },
       {
         "approve_label": "Haan, number lagao",
@@ -699,7 +768,8 @@
         "status": "pending",
         "suggested_by": "owner",
         "title": "Har video par Episode number: title + thumbnail badge",
-        "why": "Owner ne pakda: hum Episode 8 bolte hain, video par number hota hi nahi. Purane title bhi code se theek honge."
+        "why": "Owner ne pakda: hum Episode 8 bolte hain, video par number hota hi nahi. Purane title bhi code se theek honge.",
+        "approve_url": "https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/new?title=%5Bowner-approved%5D%20Har%20video%20par%20Episode%20number%3A%20title%20%2B%20thumbnail%20badge&body=Owner%20ne%20dashboard%20se%20approve%20kiya.%0A%0AAction%20item%3A%20episode-number-titles%0AWhy%3A%20Owner%20ne%20pakda%3A%20hum%20Episode%208%20bolte%20hain%2C%20video%20par%20number%20hota%20hi%20nahi.%20Purane%20title%20bhi%20code%20se%20theek%20honge.%0AEst%20cost%3A%20Code%20PR%2C%20token%20medium%0AAssigned%3A%20agent%3Amuse%0A%0AMuse%3A%20is%20issue%20ko%20uthakar%20kaam%20karo%2C%20status%20hub/action-items.json%20me%20update%20karo.&labels=owner-approved"
       },
       {
         "approve_label": "Haan, Ep7 dobara banao",
@@ -710,7 +780,8 @@
         "status": "pending",
         "suggested_by": "agent:muse",
         "title": "Episode 7 sahi clips ke saath dobara banao",
-        "why": "Ep7 ke kuch clips narration se match nahi karte (alpaca, neon water). QC pass karke hi publish hoga."
+        "why": "Ep7 ke kuch clips narration se match nahi karte (alpaca, neon water). QC pass karke hi publish hoga.",
+        "approve_url": "https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/new?title=%5Bowner-approved%5D%20Episode%207%20sahi%20clips%20ke%20saath%20dobara%20banao&body=Owner%20ne%20dashboard%20se%20approve%20kiya.%0A%0AAction%20item%3A%20ep7-rerender%0AWhy%3A%20Ep7%20ke%20kuch%20clips%20narration%20se%20match%20nahi%20karte%20%28alpaca%2C%20neon%20water%29.%20QC%20pass%20karke%20hi%20publish%20hoga.%0AEst%20cost%3A%20Render%20time%2C%20Muse%20token%20kam%0AAssigned%3A%20agent%3Amuse%0A%0AMuse%3A%20is%20issue%20ko%20uthakar%20kaam%20karo%2C%20status%20hub/action-items.json%20me%20update%20karo.&labels=owner-approved"
       },
       {
         "approve_label": "Haan, Part 2 banao",
@@ -721,7 +792,8 @@
         "status": "pending",
         "suggested_by": "agent:muse",
         "title": "Long video Part 2 banao (system nahi, video)",
-        "why": "Part 1 live hai, Part 2-12 script taiyaar hai. Naya system banane ke bajaye ek part khatam karke dikhana hai."
+        "why": "Part 1 live hai, Part 2-12 script taiyaar hai. Naya system banane ke bajaye ek part khatam karke dikhana hai.",
+        "approve_url": "https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/new?title=%5Bowner-approved%5D%20Long%20video%20Part%202%20banao%20%28system%20nahi%2C%20video%29&body=Owner%20ne%20dashboard%20se%20approve%20kiya.%0A%0AAction%20item%3A%20long-part2%0AWhy%3A%20Part%201%20live%20hai%2C%20Part%202-12%20script%20taiyaar%20hai.%20Naya%20system%20banane%20ke%20bajaye%20ek%20part%20khatam%20karke%20dikhana%20hai.%0AEst%20cost%3A%20Kaggle%20GPU%20kai%20ghante%2C%20quota%20seema%0AAssigned%3A%20agent%3Amuse%0A%0AMuse%3A%20is%20issue%20ko%20uthakar%20kaam%20karo%2C%20status%20hub/action-items.json%20me%20update%20karo.&labels=owner-approved"
       },
       {
         "approve_label": "Haan, code se upload karo",
@@ -732,7 +804,8 @@
         "status": "pending",
         "suggested_by": "agent:muse",
         "title": "Instagram par baaki episodes code se upload karo",
-        "why": "Ep1-4 + Al-Asr Instagram par baaki hain; owner ka niyam hai upload code se, manual nahi. Pehle duplicate check hoga."
+        "why": "Ep1-4 + Al-Asr Instagram par baaki hain; owner ka niyam hai upload code se, manual nahi. Pehle duplicate check hoga.",
+        "approve_url": "https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/new?title=%5Bowner-approved%5D%20Instagram%20par%20baaki%20episodes%20code%20se%20upload%20karo&body=Owner%20ne%20dashboard%20se%20approve%20kiya.%0A%0AAction%20item%3A%20ig-remaining-code-upload%0AWhy%3A%20Ep1-4%20%2B%20Al-Asr%20Instagram%20par%20baaki%20hain%3B%20owner%20ka%20niyam%20hai%20upload%20code%20se%2C%20manual%20nahi.%20Pehle%20duplicate%20check%20hoga.%0AEst%20cost%3A%20Code%20pipeline%2C%20token%20kam%0AAssigned%3A%20agent%3Amuse%0A%0AMuse%3A%20is%20issue%20ko%20uthakar%20kaam%20karo%2C%20status%20hub/action-items.json%20me%20update%20karo.&labels=owner-approved"
       },
       {
         "approve_label": "Haan, sample sunao",
@@ -743,11 +816,54 @@
         "status": "pending",
         "suggested_by": "agent:muse",
         "title": "Kokoro Hindi voice sample bana kar sunao",
-        "why": "Reminder pilot ki awaaz robotic hai. Nayi awaaz owner sune bina kabhi swap nahi hogi — pehle sample, phir faisla."
+        "why": "Reminder pilot ki awaaz robotic hai. Nayi awaaz owner sune bina kabhi swap nahi hogi — pehle sample, phir faisla.",
+        "approve_url": "https://github.com/aj2010adil/ayat-se-zindagi-pipeline/issues/new?title=%5Bowner-approved%5D%20Kokoro%20Hindi%20voice%20sample%20bana%20kar%20sunao&body=Owner%20ne%20dashboard%20se%20approve%20kiya.%0A%0AAction%20item%3A%20kokoro-voice-sample%0AWhy%3A%20Reminder%20pilot%20ki%20awaaz%20robotic%20hai.%20Nayi%20awaaz%20owner%20sune%20bina%20kabhi%20swap%20nahi%20hogi%20%E2%80%94%20pehle%20sample%2C%20phir%20faisla.%0AEst%20cost%3A%20Kaggle%20chhota%20run%0AAssigned%3A%20agent%3Amuse%0A%0AMuse%3A%20is%20issue%20ko%20uthakar%20kaam%20karo%2C%20status%20hub/action-items.json%20me%20update%20karo.&labels=owner-approved"
       }
     ],
     "updated_at": "2026-12-24T22:11:00+05:30",
     "updated_by": "agent:muse"
   },
+  "topics_queue": [
+    {
+      "order": 2,
+      "id": "ep09-15",
+      "title": "Episodes 9-15 — Al-Baqarah 14-27",
+      "track": "ayat",
+      "status": "scripts pending (AGY/Gemini), Muse voice batch",
+      "cadence": "1/day"
+    },
+    {
+      "order": 3,
+      "id": "sahaba-salama",
+      "title": "Sahaba pilot — Salama ibn al-Akwa RA (Muslim 1807)",
+      "track": "sahaba",
+      "status": "build under REVISE verdict",
+      "cadence": "pilot first"
+    },
+    {
+      "order": 4,
+      "id": "long-fatiha-02",
+      "title": "Long Fatiha Part 2",
+      "track": "long",
+      "status": "production pending",
+      "cadence": "part every ~2 days"
+    },
+    {
+      "order": 5,
+      "id": "reminder-rizq",
+      "title": "Reminder rizq/biwi",
+      "track": "reminder",
+      "status": "voice/scene fix",
+      "cadence": "after approval"
+    }
+  ],
+  "upload_gates": [
+    "qc-report.json == PASS",
+    "voice-source.json == original-series-voice",
+    "anonymous identity only",
+    "duplicate check per platform",
+    "owner approval for pilots/new formats"
+  ],
+  "board_notes": "25 Dec owner-approved serial publish: Ep6 YT 25 Dec 19:00 IST, Ep7 26 Dec 19:00, Ep8 YT/IG 27 Dec 19:00 (FB Ep8 already live 24 Dec). Code route: publish-approved workflow + Drive gates. IG has no native scheduling, publishes at slot via cron.",
   "note": "Views/status jo source JSON me nahi hai woh null rahega -- invent nahi hoga. data.json public hai: isme kabhi secret/token/personal data mat daalo."
 }
