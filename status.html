@@ -1,95 +1,167 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>आयत से ज़िंदगी — हाल (STATUS)</title>
+<title>आयत से ज़िंदगी — एक ही page</title>
 <style>
+*{box-sizing:border-box}
 body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#fff;font-size:20px;line-height:1.55}
-main{max-width:760px;margin:auto;padding:20px 16px 60px}
-h1{font-size:34px;margin:8px 0} .date{color:#bbb;font-size:17px}
-h2{font-size:27px;margin:34px 0 10px;padding:10px 14px;border-radius:14px}
-.done{background:#14532d}.doing{background:#1e3a5f}.stuck{background:#713f12}.need{background:#7f1d1d}
+header{max-width:760px;margin:auto;padding:20px 16px 4px}
+h1{font-size:32px;margin:8px 0}.date{color:#bbb;font-size:17px}
+nav{position:sticky;top:0;background:#111;padding:10px 8px;z-index:5;border-bottom:1px solid #333}
+.tabs{max-width:760px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:0 0 auto;background:#262626;color:#fff;border:2px solid #444;border-radius:999px;
+padding:10px 18px;font-size:19px;font-weight:700;cursor:pointer}
+.tab.on{background:#facc15;color:#000;border-color:#facc15}
+main{max-width:760px;margin:auto;padding:8px 16px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:27px;margin:22px 0 10px;padding:10px 14px;border-radius:14px}
+.aaj{background:#7c2d12}.done{background:#14532d}.doing{background:#1e3a5f}
+.stuck{background:#713f12}.need{background:#7f1d1d}.vid{background:#4a044e}.scr{background:#134e4a}
 .card{background:#1f1f1f;border:1px solid #444;border-radius:16px;padding:16px;margin:12px 0}
-.card b{font-size:22px}.small{color:#ccc;font-size:17px}
-a{display:inline-block;margin:8px 8px 0 0;background:#facc15;color:#000;font-weight:700;
-text-decoration:none;padding:10px 16px;border-radius:999px;font-size:18px}
-</style></head><body><main>
-<h1>🌙 आयत से ज़िंदगी — हाल</h1>
-<p class="date">आख़िरी update: 25 दिसंबर 2026, रात ~8 बजे (IST)<br>
-यह एक ही page है। ऊपर से नीचे पढ़ें: क्या हो गया, क्या चल रहा है, क्या अटका है, और कहाँ आपका फ़ैसला चाहिए।</p>
+.card b{font-size:22px}.small{color:#ccc;font-size:17px}.when{color:#facc15;font-size:16px;font-weight:700}
+a.btn{display:inline-block;margin:8px 8px 0 0;background:#facc15;color:#000;font-weight:700;
+text-decoration:none;padding:12px 18px;border-radius:999px;font-size:19px}
+</style></head><body>
+<header>
+<h1>🌙 आयत से ज़िंदगी</h1>
+<p class="date">यह <b>एक ही page</b> है — नीचे tab दबाकर देखें। पुराने dashboard/board/blockout देखने की ज़रूरत नहीं, सब यहीं है।<br>
+आख़िरी update: <b>25 दिसंबर 2026, रात 8:15 बजे (IST)</b></p>
+</header>
+<nav><div class="tabs" id="tabs">
+<button class="tab on" data-t="aaj">🆕 आज का नया</button>
+<button class="tab" data-t="done">✅ हो गया</button>
+<button class="tab" data-t="doing">🔄 चल रहा है</button>
+<button class="tab" data-t="stuck">⏸ अटका है</button>
+<button class="tab" data-t="need">🙋 आपका फ़ैसला</button>
+<button class="tab" data-t="vid">▶ Videos</button>
+<button class="tab" data-t="scr">📖 Scripts और Voice</button>
+</div></nav>
+<main>
 
+<section id="aaj" class="on">
+<h2 class="aaj">🆕 आज का नया — 25 दिसंबर 2026</h2>
+<div class="card"><span class="when">आज रात ~7:16 बजे</span><br>
+<b>Sahaba का असली motion clip बन गया</b><br>
+<span class="small">Colab पर बना, 4 सेकंड, चेहरा बिल्कुल नहीं दिखता, दौड़ की असली हरकत है। Publish नहीं हुआ — पहले आप देखें।</span><br>
+<a class="btn" href="https://drive.google.com/file/d/1K98MZdNjPyDsjy0vt7CzeCybridPZ7jQ/view?usp=drivesdk">▶ Clip सीधे देखें</a></div>
+<div class="card"><span class="when">आज शाम</span><br>
+<b>Episode number वाला code merge हो गया</b><br>
+<span class="small">अब नए videos के title और thumbnail पर episode number आएगा।</span></div>
+<div class="card"><span class="when">आज शाम</span><br>
+<b>Automation का guide तैयार</b><br>
+<span class="small">नया episode कैसे बनेगा, upload कहाँ से होगा, Colab वाला काम कैसे चलेगा — Hindi में लिखा है।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/automation">📖 Guide पढ़ें</a></div>
+<div class="card"><span class="when">आज</span><br>
+<b>दोनों Copilot + दोनों Codespace चालू</b><br>
+<span class="small">दोनों accounts में काम हो सकता है। Codespace में GPU नहीं है, इसलिए भारी video काम Colab/Kaggle पर होता है।</span></div>
+<div class="card"><span class="when">आज सुबह</span><br>
+<b>WhatsApp Channel बना, Episode 1 post हुआ</b><br>
+<a class="btn" href="https://whatsapp.com/channel/0029Vb9yu1pKgsNsKExLal18">💬 Channel खोलें</a></div>
+<div class="card"><span class="when">आज</span><br>
+<b>Episode 7 और 8 रोके गए (Private)</b><br>
+<span class="small">आवाज़ और तस्वीर का मेल ठीक नहीं था, इसलिए आपके कहने पर रोके गए। ठीक करके, जाँच के बाद, आपके approval से ही आएँगे।</span></div>
+</section>
+
+<section id="done">
 <h2 class="done">✅ हो गया</h2>
-
 <div class="card"><b>Episode 6 YouTube पर public है</b><br>
-<span class="small">सूरह अल-बक़रा की आयतों वाला Short live है।</span><br>
-<a href="https://www.youtube.com/shorts/gMaUr-40HUY">▶ Video देखें</a></div>
-
-<div class="card"><b>Sahaba का असली motion clip बन गया</b><br>
-<span class="small">Colab पर बना, 4 सेकंड, चेहरा बिल्कुल नहीं दिखता, दौड़ की असली हरकत है (static photo नहीं)। File का नाम: sahaba_wan_motion_832x480_v2.mp4 — Drive के Ayat Se Zindagi folder में है। Publish नहीं हुआ।</span><br>
-<a href="https://drive.google.com/drive/folders/15i9Fa7tqb__zfxPc7IxPRoSgGjUY1egr">📁 Drive folder खोलें</a></div>
-
-<div class="card"><b>सभी videos एक Drive folder में</b><br>
-<span class="small">Videos, Training Data, Scripts, Models — सब इसी एक folder में, ताकि आप खुद देख सकें।</span><br>
-<a href="https://drive.google.com/drive/folders/15i9Fa7tqb__zfxPc7IxPRoSgGjUY1egr">📁 Drive खोलें</a></div>
-
-<div class="card"><b>Automation का guide बन गया</b><br>
-<span class="small">GitHub पर Hindi में लिखा है: नया episode कैसे बनेगा, upload कहाँ से होगा, Colab वाला काम कैसे चलेगा।</span><br>
-<a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/automation">📖 Guide पढ़ें</a></div>
-
-<div class="card"><b>Episode number वाला code merge हो गया</b><br>
-<span class="small">अब नए videos के title और thumbnail पर episode number आएगा।</span><br>
-<a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/pull/92">🔗 काम देखें</a></div>
-
-<div class="card"><b>दोनों Copilot + दोनों Codespace तैयार</b><br>
-<span class="small">aj2010adil और ayatsezindagiAj — दोनों accounts में Copilot काम कर सकते हैं, दोनों Codespace खुले हैं। Codespace में GPU नहीं है (सिर्फ़ 2 CPU), इसलिए भारी video काम वहाँ नहीं होगा।</span></div>
-
-<div class="card"><b>WhatsApp Channel बना, Episode 1 post हुआ</b><br>
-<a href="https://whatsapp.com/channel/0029Vb9yu1pKgsNsKExLal18">💬 Channel खोलें</a></div>
-
+<a class="btn" href="https://www.youtube.com/shorts/gMaUr-40HUY">▶ Video देखें</a></div>
+<div class="card"><b>Sahaba motion clip बना (publish नहीं)</b><br>
+<a class="btn" href="https://drive.google.com/file/d/1K98MZdNjPyDsjy0vt7CzeCybridPZ7jQ/view?usp=drivesdk">▶ Clip देखें</a></div>
+<div class="card"><b>Episode 9–14 की scripts तैयार</b><br>
+<span class="small">सूरह अल-बक़रा 2:14 से 2:25, verified मतलब के साथ।</span></div>
+<div class="card"><b>लंबी Fatiha (शान-ए-नुज़ूल) का package तैयार</b><br>
+<span class="small">करीब साढ़े 3 मिनट की script, 26 scenes।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/long-videos/fatiha-shan-e-nuzool/script/script-hindi.md">📖 Script पढ़ें</a></div>
+<div class="card"><b>सभी videos Drive में एक जगह</b><br>
+<a class="btn" href="https://drive.google.com/drive/folders/15i9Fa7tqb__zfxPc7IxPRoSgGjUY1egr">📁 Drive folder</a></div>
 <div class="card"><b>हमारे channels</b><br>
-<a href="https://www.youtube.com/@AyatSeZindagiHindi">▶ YouTube</a>
-<a href="https://www.instagram.com/ayatsezindagi.hindi/">📷 Instagram</a>
-<a href="https://www.facebook.com/AyatSeZindagiHindi">👍 Facebook</a></div>
+<a class="btn" href="https://www.youtube.com/@AyatSeZindagiHindi">▶ YouTube</a>
+<a class="btn" href="https://www.instagram.com/ayatsezindagi.hindi/">📷 Instagram</a>
+<a class="btn" href="https://www.facebook.com/AyatSeZindagiHindi">👍 Facebook</a></div>
+</section>
 
+<section id="doing">
 <h2 class="doing">🔄 चल रहा है</h2>
-
-<div class="card"><b>Episode 9 से 14 की scripts तैयार</b><br>
-<span class="small">सूरह अल-बक़रा 2:14 से 2:25 तक, verified मतलब के साथ। Voice recording आपके देखने के बाद होगी।</span></div>
-
-<div class="card"><b>लंबी Fatiha video (शान-ए-नुज़ूल) का package तैयार</b><br>
-<span class="small">करीब साढ़े 3 मिनट की script, 26 scenes, हर scene में क्या दिखेगा — सब GitHub पर है। Clips Colab पर बनेंगे।</span><br>
-<a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool">📁 Folder खोलें</a></div>
-
+<div class="card"><b>लंबी Fatiha script की voice recording</b><br>
+<span class="small">Original आवाज़ में record हो रही है ताकि आप सुनकर बता सकें। तैयार होते ही "Scripts और Voice" tab में link आएगा।</span></div>
 <div class="card"><b>दोनों Copilot काम पर हैं</b><br>
-<span class="small">हर 10 मिनट जाँच होती है कि कौन क्या कर रहा है, कोई खाली तो नहीं बैठा।</span></div>
-
+<span class="small">हर 10 मिनट जाँच होती है — कौन क्या कर रहा है, कोई खाली तो नहीं बैठा।</span></div>
 <div class="card"><b>Urgent video काम Colab पर, बाद वाला Kaggle पर</b><br>
-<span class="small">यह नियम तय हो गया है ताकि urgent काम queue में न फँसे।</span></div>
+<span class="small">यह नियम तय है ताकि urgent काम queue में न फँसे।</span></div>
+</section>
 
+<section id="stuck">
 <h2 class="stuck">⏸ अटका है / रुका है</h2>
-
-<div class="card"><b>Episode 7 और 8 रोके गए हैं (Private)</b><br>
-<span class="small">Frame-by-frame जाँच में आवाज़ और तस्वीर का मेल नहीं था, इसलिए आपने कहा था: रोक दो, ठीक करके डालो। 13 नए clips बनने हैं, फिर जाँच, फिर आपका approval — उसके बाद ही publish होंगे।</span></div>
-
+<div class="card"><b>Episode 7 और 8 (Private रोके गए)</b><br>
+<span class="small">13 नए clips बनने हैं, फिर frame-by-frame जाँच, फिर आपका approval — उसके बाद ही publish।</span></div>
 <div class="card"><b>Urdu Episode 1 का नया version बाकी</b><br>
-<span class="small">पुराना version live है लेकिन quality कम है (Low Quality में रखा है)। नया ठीक किया हुआ version बनना बाकी है।</span></div>
-
-<div class="card"><b>Kaggle queue में काम फँसा है</b><br>
-<span class="small">Sahaba motion test करीब 8 घंटे से queue में है — यह बाद वाला काम है, इसलिए वहीं रहेगा। Urgent काम Colab से हो रहा है, इसलिए काम रुका नहीं है।</span></div>
-
+<span class="small">पुराना version quality कम होने से Low Quality में है। नया ठीक किया हुआ बनना बाकी है।</span></div>
+<div class="card"><b>Kaggle queue में बाद वाला काम</b><br>
+<span class="small">करीब 8 घंटे से queue में है — यह बाद वाला काम है, urgent काम Colab से हो रहा है, इसलिए काम रुका नहीं है।</span></div>
 <div class="card"><b>Episode 15 की script अभी बाकी</b></div>
+</section>
 
+<section id="need">
 <h2 class="need">🙋 आपका फ़ैसला चाहिए</h2>
-
-<div class="card"><b>1. लंबी Fatiha script ठीक है?</b><br>
-<span class="small">Script पढ़कर बताइए — ठीक है तो voice record करके clips बनाना शुरू करें।</span><br>
-<a href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/long-videos/fatiha-shan-e-nuzool">📖 Script देखें</a></div>
-
+<div class="card"><b>1. लंबी Fatiha script + voice ठीक है?</b><br>
+<span class="small">Voice सुनकर बताइए — ठीक हो तो clips बनाना शुरू करें।</span><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/long-videos/fatiha-shan-e-nuzool/script/script-hindi.md">📖 Script पढ़ें</a></div>
 <div class="card"><b>2. Episode 9–14 scripts ठीक हैं?</b><br>
 <span class="small">ठीक हों तो original आवाज़ में recording शुरू हो।</span></div>
-
 <div class="card"><b>3. Sahaba clip कैसा लगा?</b><br>
-<span class="small">Drive में देखकर बताइए — यही style आगे चले या कुछ बदले।</span><br>
-<a href="https://drive.google.com/drive/folders/15i9Fa7tqb__zfxPc7IxPRoSgGjUY1egr">📁 Drive खोलें</a></div>
+<a class="btn" href="https://drive.google.com/file/d/1K98MZdNjPyDsjy0vt7CzeCybridPZ7jQ/view?usp=drivesdk">▶ Clip देखें</a></div>
+</section>
 
-<p class="small" style="margin-top:36px">नियम: बिना आपके approval के कोई video publish नहीं होता। हर video पहले QC folder में जाता है, आप देखते हैं, फिर final होता है।</p>
-</main></body></html>
+<section id="vid">
+<h2 class="vid">▶ Videos — सीधे links</h2>
+<div class="card"><b>Sahaba motion clip (नया, publish नहीं)</b><br>
+<a class="btn" href="https://drive.google.com/file/d/1K98MZdNjPyDsjy0vt7CzeCybridPZ7jQ/view?usp=drivesdk">▶ देखें</a></div>
+<div class="card"><b>Episode 6 — YouTube public</b><br>
+<a class="btn" href="https://www.youtube.com/shorts/gMaUr-40HUY">▶ YouTube</a>
+<a class="btn" href="https://drive.google.com/file/d/1kCK8cpZeeOXvq0mufLirup4tnG_wSBku/view?usp=drivesdk">▶ Drive</a></div>
+<div class="card"><b>Episode 5</b><br>
+<a class="btn" href="https://youtube.com/shorts/YIoLhP585xE">▶ YouTube</a>
+<a class="btn" href="https://drive.google.com/file/d/1a_uYMnndvMolnletXGeEXrDdof8zG8Rk/view?usp=drivesdk">▶ Drive</a></div>
+<div class="card"><b>Episode 4</b><br>
+<a class="btn" href="https://youtube.com/shorts/xGxFCzhM4jg">▶ YouTube</a>
+<a class="btn" href="https://drive.google.com/file/d/165d48hdei5EIl3P9cfE2wya2GoVX-RzK/view?usp=drivesdk">▶ Drive</a></div>
+<div class="card"><b>Episode 3</b><br>
+<a class="btn" href="https://drive.google.com/file/d/1y3H_UNJ-LNeHpE8HvfVoQqpUMvd9kvfm/view?usp=drivesdk">▶ Drive</a></div>
+<div class="card"><b>Episode 2</b><br>
+<a class="btn" href="https://drive.google.com/file/d/1itiqR1rID7esGkqDzuoEdNp6Aq24SPsx/view?usp=drivesdk">▶ Drive</a></div>
+<div class="card"><b>Episode 1</b><br>
+<a class="btn" href="https://drive.google.com/file/d/1ATzQu9kybrE5TMstXK8RDaeSHcVFhyPy/view?usp=drivesdk">▶ Drive</a></div>
+<div class="card"><b>लंबी Fatiha — Part 1</b><br>
+<a class="btn" href="https://drive.google.com/file/d/1nVR24AGdKL5JX7eBRBO4iMtqlVlXs2IT/view?usp=drivesdk">▶ Drive</a></div>
+<div class="card"><b>सूरह अल-अस्र (special)</b><br>
+<a class="btn" href="https://drive.google.com/file/d/1SFQ0adbCcH_jnUXC0rFKVNDv051o5hfb/view?usp=drivesdk">▶ Drive</a></div>
+<p class="small">Episode 7 और 8 अभी Private रोके गए हैं — ठीक होने और आपके approval के बाद यहाँ link आएगा।</p>
+</section>
+
+<section id="scr">
+<h2 class="scr">📖 Scripts और Voice</h2>
+<div class="card"><b>लंबी Fatiha script (करीब साढ़े 3 मिनट)</b><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/blob/main/long-videos/fatiha-shan-e-nuzool/script/script-hindi.md">📖 Script पढ़ें</a></div>
+<div class="card"><b>लंबी Fatiha voice</b><br>
+<span class="small">🎙 Original आवाज़ में recording हो रही है — तैयार होते ही सुनने का link यहीं आएगा।</span></div>
+<div class="card"><b>Episode 9–14 scripts</b><br>
+<span class="small">सूरह अल-बक़रा 2:14 से 2:25, verified मतलब के साथ तैयार हैं। Voice आपके देखने के बाद record होगी।</span></div>
+<div class="card"><b>Automation guide</b><br>
+<a class="btn" href="https://github.com/aj2010adil/ayat-se-zindagi-pipeline/tree/main/automation">📖 Guide पढ़ें</a></div>
+</section>
+
+<p class="small" style="margin-top:36px">नियम: बिना आपके approval के कोई video publish नहीं होता। हर video पहले QC में जाता है, आप देखते हैं, फिर final होता है।</p>
+</main>
+<script>
+var tabs=document.querySelectorAll('.tab');
+function show(id){
+  tabs.forEach(function(t){t.classList.toggle('on',t.dataset.t===id)});
+  document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.t);history.replaceState(null,'','#'+t.dataset.t)})});
+var h=location.hash.slice(1);
+if(h&&document.getElementById(h))show(h);
+</script>
+</body></html>
